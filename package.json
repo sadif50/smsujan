@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "echo \"Error: noThe issue arises because the `npm test` script is missing from your test specified\" && exit 1"
   },
   "dependencies": {
     "lucide-react": "^0.515.0",
