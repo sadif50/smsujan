@@ -1,13 +1,13 @@
 import { Mail, Linkedin, Github } from "lucide-react";
+import { SectionContainer } from "../styles/SectionContainer";
+import { SectionTitle } from "../styles/SectionTitle";
 
 export const Contact = () => (
-  <section
+  <SectionContainer
     id="contact"
-    className="py-20 bg-gradient-to-br from-gray-900 to-black rounded-xl shadow-lg mt-8 px-6 md:px-10 mb-8"
+    className="bg-gradient-to-br from-gray-900 to-black mb-8"
   >
-    <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-10 border-b-2 border-indigo-600/30 pb-4">
-      Get In Touch
-    </h2>
+    <SectionTitle isDark>Get In Touch</SectionTitle>
     <div className="max-w-xl mx-auto text-center text-lg text-gray-300">
       <p className="mb-8">
         I&apos;m always open to new opportunities, collaborations, or just a
@@ -47,5 +47,5 @@ export const Contact = () => (
         </a>
       </div>
     </div>
-  </section>
+  </SectionContainer>
 );

@@ -1,11 +1,13 @@
 import { Code, Server, Briefcase, ShoppingCart, FileText } from 'lucide-react';
 import { SkillCard } from '../SkillCard';
 import { SkillItem } from '../SkillItem';
+import { SectionContainer } from '../styles/SectionContainer';
+import { SectionTitle } from '../styles/SectionTitle';
 
 export const Skills = () => (
-  <section
+  <SectionContainer
     id="skills"
-    className="py-20 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg rounded-xl shadow-lg mt-8 px-6 md:px-10 relative overflow-hidden"
+    className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg relative overflow-hidden"
   >
     {/* Background pattern */}
     <div className="absolute inset-0 bg-grid-slate-200/50 dark:bg-grid-slate-800/50 bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,black,transparent)]" />
@@ -15,9 +17,7 @@ export const Skills = () => (
 
     {/* Content */}
     <div className="relative z-10">
-      <h2 className="text-3xl md:text-4xl font-bold text-center text-indigo-800 dark:text-white mb-10 border-b-2 border-indigo-300 dark:border-indigo-600/30 pb-4">
-        My Skills & Expertise
-      </h2>
+      <SectionTitle>My Skills & Expertise</SectionTitle>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
         <SkillCard
           title="Frontend Development"
@@ -150,5 +150,5 @@ export const Skills = () => (
         </SkillCard>
       </div>
     </div>
-  </section>
+  </SectionContainer>
 );

@@ -1,4 +1,6 @@
 import React from 'react';
+import { SectionContainer } from '../styles/SectionContainer';
+import { SectionTitle } from '../styles/SectionTitle';
 
 interface ExperienceItem {
     title: string;
@@ -53,18 +55,15 @@ const experiences: ExperienceItem[] = [
   
 
 export default function Experience() {
-    return (        <section id="experience" className="py-20 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg rounded-xl shadow-lg mt-8 px-6 md:px-10 relative overflow-hidden">
-            {/* Background pattern */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_500px_at_50%_200px,rgba(79,70,229,0.1),transparent)]" />
-            <div className="absolute inset-0 bg-grid-black/[0.02] dark:bg-grid-white/[0.02]" />
-            
-            <div className="max-w-6xl mx-auto px-4 relative z-10">
-                <h2 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent mb-12 text-center pb-4 border-b-2 border-indigo-100 dark:border-indigo-800/30">
-                    Professional Experience
-                </h2>
-                <div className="space-y-12">
-                    {experiences.map((exp, index) => (
-                        <div key={index} className="backdrop-blur-lg bg-white/30 dark:bg-white/5 rounded-xl p-8 hover:bg-white/40 dark:hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1 border border-indigo-100/20 dark:border-indigo-500/20 shadow-lg hover:shadow-indigo-500/10">                            <h3 className="text-2xl font-bold bg-gradient-to-r from-indigo-700 to-purple-700 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">{exp.title}</h3>
+    return (
+        <SectionContainer
+            id="experience"
+            className="bg-gradient-to-br from-gray-900 to-black"
+        >
+            <SectionTitle isDark>Professional Experience</SectionTitle>
+            <div className="space-y-12">
+                {experiences.map((exp, index) => (
+                    <div key={index} className="backdrop-blur-lg bg-white/30 dark:bg-white/5 rounded-xl p-8 hover:bg-white/40 dark:hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1 border border-indigo-100/20 dark:border-indigo-500/20 shadow-lg hover:shadow-indigo-500/10">                            <h3 className="text-2xl font-bold bg-gradient-to-r from-indigo-700 to-purple-700 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">{exp.title}</h3>
                             <p className="text-indigo-600 dark:text-indigo-400 mt-2 font-medium">{exp.company}</p>
                             <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">{exp.duration}</p>
                             <ul className="mt-6 space-y-3">
@@ -76,9 +75,8 @@ export default function Experience() {
                                 ))}
                             </ul>
                         </div>
-                    ))}
-                </div>
+                ))}
             </div>
-        </section>
+        </SectionContainer>
     );
 }
