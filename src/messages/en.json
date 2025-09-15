@@ -16,6 +16,10 @@
       "title": "Contact",
       "label": "contact"
     },
+    "blog": {
+      "title": "Blog",
+      "label": "blog"
+    },
     "settings": "Settings"
   },
   "hero": {
@@ -95,6 +99,27 @@
         ]
       }
     ]
+  },
+
+  "blog": {
+    "title": "Blog & Articles",
+    "description": "Thoughts, tutorials, and insights about web development, technology, and software engineering.",
+    "not-found": "No blog posts found",
+    "read-more": "Read more",
+    "back-to-blog": "← Back to Blog",
+    "published": "Published",
+    "min-read": "min read",
+    "by": "by",
+    "tags": "Tags",
+    "featured": "Featured",
+    "latest": "Latest Posts",
+    "all": "All Posts",
+    "search-placeholder": "Search blog posts...",
+    "clear-filters": "Clear filters",
+    "no-results": "No posts found matching your criteria.",
+    "one-result": "Found 1 post",
+    "multiple-results": "Found {count} posts",
+    "related-posts": "Related Posts"
   },
 
   "projects": {

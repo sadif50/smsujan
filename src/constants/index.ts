@@ -23,6 +23,11 @@ export const getNavItems = (t: TranslateProps) => [
     url: '/projects'
   },
   {
+    title: t('header.blog.title'),
+    label: t('header.blog.label'),
+    url: '/blog'
+  },
+  {
     title: t('header.contact.title'),
     label: t('header.contact.label'),
     url: '/contact'

@@ -77,3 +77,16 @@ export interface TranslationMessages {
 }
 
 export type TranslateProps = (key: string) => string
+
+export interface BlogPost {
+  id: string
+  slug: string
+  title: string
+  excerpt: string
+  content: string
+  publishedAt: string
+  author: string
+  tags: string[]
+  readTime: number
+  featured: boolean
+}
