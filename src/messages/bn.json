@@ -1,0 +1,635 @@
+{
+  "header": {
+    "about": {
+      "title": "আমার সম্পর্কে",
+      "label": "about"
+    },
+    "career": {
+      "title": "ক্যারিয়ার",
+      "label": "career"
+    },
+    "projects": {
+      "title": "প্রোজেক্টসমূহ",
+      "label": "projects"
+    },
+    "contact": {
+      "title": "যোগাযোগ",
+      "label": "contact"
+    },
+    "settings": "সেটিংস"
+  },
+  "hero": {
+    "available": "উপলব্ধ",
+    "about": {
+      "title": "ফুল-স্ট্যাক জাভাস্ক্রিপ্ট ডেভেলপার | Shopify অ্যাপ বিশেষজ্ঞ | ব্যাকএন্ড ইঞ্জিনিয়ারিং ও AI অনুরাগী। অবস্থান: টাঙ্গাইল, বাংলাদেশ 🇧🇩",
+      "description": "প্রাণবন্ত ফুল-স্ট্যাক ডেভেলপার, Shopify অ্যাপ ডেভেলপমেন্ট ও স্কেলেবল ব্যাকএন্ড সলিউশনে হাতে-কলমে অভিজ্ঞ। জটিল সমস্যা সমাধান, জুনিয়র ডেভেলপারদের মেন্টরিং এবং উচ্চ পারফরম্যান্স অ্যাপ্লিকেশন তৈরিতে আগ্রহী। লক্ষ্য হচ্ছে ব্যাকএন্ড ইঞ্জিনিয়ারিং ও AI-চালিত প্রযুক্তিতে আরও গভীরে প্রবেশ করে বাস্তব জীবনে প্রভাব ফেলতে সক্ষম সমাধান তৈরি করা।"
+    }
+  },
+  "career": {
+    "title": "ক্যারিয়ার ও কাজ",
+    "viewMore": "আরও দেখুন",
+    "companies": [
+      {
+        "company": "Octidev",
+        "link": "https://octidev.com",
+        "badges": ["অন-সাইট", "ফুল-টাইম"],
+        "jobs": [
+          {
+            "title": "সফটওয়্যার ইঞ্জিনিয়ার",
+            "start": "জানুয়ারি, ২০২৫",
+            "end": "বর্তমান",
+            "description": [
+              "Remix.js, GraphQL, Sequelize, Prisma এবং PostgreSQL ব্যবহার করে Shopify অ্যাপের মূল ফিচার তৈরি করতে একটি ছোট ডেভেলপার টিমকে নেতৃত্ব দিয়েছি।",
+              "দৈনিক স্ট্যান্ডআপ মিটিং পরিচালনা করে টিমের অগ্রগতি নিশ্চিত করেছি।",
+              "কোড রিভিউ, পেয়ার প্রোগ্রামিং এবং নলেজ শেয়ারিং এর মাধ্যমে জুনিয়র ডেভেলপারদের মেন্টর করেছি।",
+              "জুনিয়র এবং ইন্টার্নদের নিয়োগের জন্য টেকনিক্যাল ইন্টারভিউ নিয়েছি।",
+              "প্রোডাক্ট ও ডিজাইন টিমের সাথে কাজ করে স্কেলেবল ও হাই-পারফরম্যান্স অ্যাপ ফিচার তৈরি করেছি।"
+            ]
+          }
+        ]
+      },
+      {
+        "company": "DevSpike",
+        "link": "https://devspike.com",
+        "badges": ["অন-সাইট", "ফুল-টাইম"],
+        "jobs": [
+          {
+            "title": "সফটওয়্যার ইঞ্জিনিয়ার",
+            "start": "জুলাই, ২০২৩",
+            "end": "ডিসেম্বর, ২০২৪",
+            "description": [
+              "Ant Design ব্যবহার করে পূর্ণাঙ্গ টিকিটিং সিস্টেমের ফ্রন্টএন্ড তৈরি করেছি এবং Apollo Client এর মাধ্যমে GraphQL API ইন্টিগ্রেশন করেছি।",
+              "Jest এবং React Testing Library ব্যবহার করে ইউনিট টেস্ট লিখেছি।",
+              "Paperturn ফ্লিপবুক প্ল্যাটফর্মের ফ্রন্টএন্ড সম্পূর্ণ টেস্ট করেছি।",
+              "Vue.js, Nuxt.js এবং Sequelize দিয়ে BDShows-এ নতুন ফিচার ও আপডেট যোগ করেছি।"
+            ]
+          },
+          {
+            "title": "ফ্রন্টএন্ড ডেভেলপার",
+            "start": "জানুয়ারি, ২০২৩",
+            "end": "জুন, ২০২৩",
+            "description": [
+              "আধুনিক জাভাস্ক্রিপ্ট ফ্রেমওয়ার্ক ব্যবহার করে রেসপনসিভ ফ্রন্টএন্ড অ্যাপ্লিকেশন তৈরি করেছি।",
+              "ব্যাকএন্ড টিমের সাথে কাজ করে ইন্টিগ্রেশন মসৃণ করেছি।",
+              "এজাইল প্রসেসে অংশগ্রহণ করে সময়মতো কাজ ডেলিভার করেছি।"
+            ]
+          }
+        ]
+      },
+      {
+        "company": "Freelance IT Lab",
+        "link": "https://freelanceitlab.com",
+        "badges": ["অন-সাইট", "ফুল-টাইম"],
+        "jobs": [
+          {
+            "title": "ওয়েব ডিজাইনার",
+            "start": "এপ্রিল, ২০১৮",
+            "end": "মার্চ, ২০২০",
+            "description": [
+              "HTML5, CSS3, Bootstrap এবং JavaScript দিয়ে রেসপনসিভ ওয়েব ইন্টারফেস ডিজাইন ও ডেভেলপ করেছি।",
+              "PHP দিয়ে স্ট্যাটিক ও ডাইনামিক ওয়েবসাইট তৈরি করেছি।",
+              "cPanel এর মাধ্যমে হোস্টিং, ডাটাবেস এবং ইমেইল কনফিগারেশন ম্যানেজ করেছি।",
+              "ক্লায়েন্টের সাথে সরাসরি কাজ করে কাস্টমাইজড সলিউশন তৈরি করেছি।"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  "projects": {
+    "title": "Projects & Crafts",
+    "not-found": "No projects found",
+    "preview": "Preview",
+    "github": "GitHub",
+    "items": [
+      {
+        "title": "BaseHub - Next.js blog",
+        "tags": [
+          { "name": "BaseHub", "icon": "BasehubIcon" },
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "PNPM", "icon": "PNPMIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" },
+          { "name": "Vercel", "icon": "VercelIcon" }
+        ],
+        "description": "A starter guide template blog made with Next.js and BaseHub CMS. It uses the BaseHub API to fetch and display posts.",
+        "link": {
+          "github": "https://github.com/basehub-ai/nextjs-blog",
+          "preview": "https://nextjs-blog-basehub.vercel.app"
+        },
+        "image": "/projects/images/basehub-nextjs-blog.png"
+      },
+      {
+        "title": "Basement Challenge",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "PNPM", "icon": "PNPMIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "Basement studio stream challenge.",
+        "link": {
+          "github": "https://github.com/emapeire/basement-challenge",
+          "preview": "https://emapeire-basement-challenge.vercel.app"
+        },
+        "image": "/projects/images/basement-challenge.png"
+      },
+      {
+        "title": "Chat With Vader",
+        "tags": [
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "OpenAI", "icon": "OpenAIIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "A simple chat app that uses the OpenAI API and Vercel AI SDK to chat with Darth Vader.",
+        "link": {
+          "github": "https://github.com/emapeire/chat-with-vader"
+        },
+        "image": "/projects/images/chat-with-vader.png"
+      },
+      {
+        "title": "Cohere Chat",
+        "tags": [
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "Node.js", "icon": "NodeJSIcon" }
+        ],
+        "description": "A chatbot that uses the Cohere API to generate responses to user input.",
+        "link": {
+          "github": "https://github.com/emapeire/cohere-chat"
+        },
+        "image": "/projects/images/cohere-chat.png"
+      },
+      {
+        "title": "Comments App",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple comments app made with React and Vite.",
+        "link": {
+          "github": "https://github.com/emapeire/comments-react-query"
+        },
+        "image": "/projects/images/comments-app.png"
+      },
+      {
+        "title": "Crud App",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Redux", "icon": "ReduxIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple CRUD app made with React and Vite.",
+        "link": {
+          "github": "https://github.com/emapeire/crud-react-redux",
+          "preview": "https://emapeire-crud-react-redux.netlify.app"
+        },
+        "image": "/projects/images/crud-app.png"
+      },
+      {
+        "title": "Eloquent JavaScript Chat",
+        "tags": [
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "OpenAI", "icon": "OpenAIIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Shadcn/ui", "icon": "ShadcnIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "In this app you will be able to interact with a intelligent llama that will answer your questions about JavaScript.",
+        "link": {
+          "github": "https://github.com/emapeire/eloquent-js-chat"
+        },
+        "image": "/projects/images/eloquent-js-chat.png"
+      },
+      {
+        "title": "Google Translate UI",
+        "tags": [
+          { "name": "Bootstrap", "icon": "BootstrapIcon" },
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "OpenAI", "icon": "OpenAIIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" },
+          { "name": "Vite", "icon": "ViteIcon" },
+          { "name": "Vitest", "icon": "VitestIcon" }
+        ],
+        "description": "This is a simple API that uses the OpenAI GPT-4-vision-preview model to generate code from images.",
+        "link": {
+          "github": "https://github.com/emapeire/google-translate-clone"
+        },
+        "image": "/projects/images/google-translate-clone.png"
+      },
+      {
+        "title": "Image 2 Code",
+        "tags": [
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "OpenAI", "icon": "OpenAIIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Shadcn/ui", "icon": "ShadcnIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "This is a tool that converts images to code. It uses AI to generate code from images. It is based on the GPT-4-vision-preview model.",
+        "link": {
+          "github": "https://github.com/emapeire/image-to-code"
+        },
+        "video": "/projects/videos/image-2-code.webm"
+      },
+      {
+        "title": "JavaScript Quiz",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple quiz app made with React and Zustand.",
+        "link": {
+          "github": "https://github.com/emapeire/javascript-quiz",
+          "preview": "https://emapeire-javascript-quiz.netlify.app"
+        },
+        "image": "/projects/images/javascript-quiz.png"
+      },
+      {
+        "title": "Mercado Libre Challenge",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "PNPM", "icon": "PNPMIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "Challenge to create a product search app using the Mercado Libre API. Built with Next.js and TypeScript.",
+        "link": {
+          "github": "https://github.com/emapeire/meli-challenge",
+          "preview": "https://emapeire-meli-challenge.vercel.app"
+        },
+        "image": "/projects/images/meli-challenge.png"
+      },
+      {
+        "title": "Mouse Follower",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple mouse follower app made with React and Vite.",
+        "link": {
+          "github": "https://github.com/emapeire/mouse-follower",
+          "preview": "https://emapeire-mouse-follower.netlify.app"
+        },
+        "video": "/projects/videos/mouse-follower.webm"
+      },
+      {
+        "title": "Morty's characters",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "GraphQL", "icon": "GraphQLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "A simple app that lists all Morty's characters. Built with Next.js and GraphQL.",
+        "link": {
+          "github": "https://github.com/emapeire/nextjs-graphql",
+          "preview": "https://emapeire-nextjs-graphql.vercel.app"
+        },
+        "image": "/projects/images/morty-s-characters.png"
+      },
+      {
+        "title": "Movie Search App",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple movie search app made with React and Vite.",
+        "link": {
+          "github": "https://github.com/emapeire/react-movie-search",
+          "preview": "https://emapeire-react-movie-search.netlify.app"
+        },
+        "image": "/projects/images/movie-search.png"
+      },
+      {
+        "title": "Next.js Chat App",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "PNPM", "icon": "PNPMIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Shadcn/ui", "icon": "ShadcnIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "NextJS-Chat offers beginners a chat-based interface to learn Next.js and best coding practices through an AI expert.",
+        "link": {
+          "github": "https://github.com/nextjsargentina/next.js-chat"
+        },
+        "video": "/projects/videos/nextjs-chat.webm"
+      },
+      {
+        "title": "Next.js Releases App",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "PNPM", "icon": "PNPMIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Shadcn/ui", "icon": "ShadcnIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "NextJS Releases is an App that tracks new releases on NextJS's GitHub repo.",
+        "link": {
+          "github": "https://github.com/nextjsargentina/next.js-releases",
+          "preview": "https://nextjs-releases.vercel.app"
+        },
+        "image": "/projects/images/nextjs-releases-app.png"
+      },
+      {
+        "title": "React GPT",
+        "tags": [
+          { "name": "OpenAI", "icon": "OpenAIIcon" },
+          { "name": "React", "icon": "ReactIcon" }
+        ],
+        "description": "An AI-driven web engineering expert for React community.",
+        "link": {
+          "preview": "https://chat.openai.com/g/g-HNcbE0A5n-reactgpt"
+        },
+        "image": "/projects/images/react-gpt.png"
+      },
+      {
+        "title": "Screen Recorder",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" }
+        ],
+        "description": "Native screen recorder made with MediaRecorder web-api",
+        "link": {
+          "github": "https://github.com/emapeire/screen-recorder"
+        },
+        "video": "/projects/videos/screen-recorder.webm"
+      },
+      {
+        "title": "Shopping Cart",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple shopping cart app made with React and Vite.",
+        "link": {
+          "github": "https://github.com/emapeire/shopping-cart",
+          "preview": "https://emapeire-shopping-cart.netlify.app"
+        },
+        "image": "/projects/images/shopping-cart.png"
+      },
+      {
+        "title": "Space X Launches",
+        "tags": [
+          { "name": "Astro", "icon": "AstroIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "A simple app that lists all SpaceX launches. Built with Astro and TypeScript.",
+        "link": {
+          "github": "https://github.com/emapeire/spacex-launches",
+          "preview": "https://emapeire-spacex-launches.vercel.app"
+        },
+        "image": "/projects/images/spacex-launches.png"
+      },
+      {
+        "title": "Spotify UI",
+        "tags": [
+          { "name": "Astro", "icon": "AstroIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Svelte", "icon": "SvelteIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "An open-source Spotify clone built with Svelte and Astro.",
+        "link": {
+          "github": "https://github.com/emapeire/spotify-clone",
+          "preview": "https://emapeire-spotify-clone.vercel.app"
+        },
+        "image": "/projects/images/spotify-clone.png"
+      },
+      {
+        "title": "SWC Router",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "SWC", "icon": "SWCIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "Simple single-page applications (SPA) with ease using swc-router. This lightweight routing solution for React applications leverages the speed of SWC.",
+        "link": {
+          "github": "https://github.com/emapeire/swc-router",
+          "preview": "https://npmjs.com/package/swc-router"
+        },
+        "image": "/projects/images/swc-router.png"
+      },
+      {
+        "title": "View Transitions API",
+        "tags": [
+          { "name": "Astro", "icon": "AstroIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" }
+        ],
+        "description": "This is a sample project that demonstrates how to use the View Transitions API with Astro.",
+        "link": {
+          "github": "https://github.com/emapeire/view-transitions-api",
+          "preview": "https://emapeire-view-transitions-api.vercel.app"
+        },
+        "video": "/projects/videos/view-transitions-api.webm"
+      },
+      {
+        "title": "Tesla Landing UI",
+        "tags": [
+          { "name": "Astro", "icon": "AstroIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" }
+        ],
+        "description": "An open-source Tesla landing page built with Astro and Tailwind CSS.",
+        "link": {
+          "github": "https://github.com/emapeire/tesla-landing",
+          "preview": "https://emapeire-tesla-landing.vercel.app"
+        },
+        "video": "/projects/videos/tesla-landing-clone.webm"
+      },
+      {
+        "title": "Tic Tac Toe",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple tic-tac-toe game made with React and TypeScript.",
+        "link": {
+          "github": "https://github.com/emapeire/tic-tac-toe",
+          "preview": "https://emapeire-tic-tac-toe.netlify.app"
+        },
+        "image": "/projects/images/tic-tac-toe.png"
+      },
+      {
+        "title": "Todo App",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "A simple todo app made with React and TypeScript.",
+        "link": {
+          "github": "https://github.com/emapeire/todo-app-ts",
+          "preview": "https://emapeire-todo-ts.netlify.app"
+        },
+        "image": "/projects/images/todo-app-ts.png"
+      },
+      {
+        "title": "Twitter Follow Card UI",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Vite", "icon": "ViteIcon" }
+        ],
+        "description": "An open-source Twitter follow card built with React and Vite.",
+        "link": {
+          "github": "https://github.com/emapeire/twitter-follow-card",
+          "preview": "https://emapeire-twitter-follow-card.netlify.app"
+        },
+        "image": "/projects/images/twitter-follow-card.png"
+      },
+      {
+        "title": "Twitter UI",
+        "tags": [
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Supabase", "icon": "SupabaseIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "An open-source Twitter clone built with Next.js and Supabase.",
+        "link": {
+          "github": "https://github.com/emapeire/twitter-clone"
+        },
+        "image": "/projects/images/twitter-clone.png"
+      }
+    ]
+  },
+  "contact": {
+    "title": "আমার সাথে যোগাযোগ করুন",
+    "description": "যেকোনো প্রশ্ন, জিজ্ঞাসা বা সহযোগিতার জন্য নির্দ্বিধায় যোগাযোগ করতে পারেন। নতুন সুযোগ ও চ্যালেঞ্জের জন্য সবসময় উন্মুক্ত।",
+    "form": {
+      "message-watch": "বার্তায় কোনো URL থাকা যাবে না",
+      "on-submit": {
+        "title": "স্প্যাম শনাক্ত হয়েছে",
+        "description": "অনুগ্রহ করে ফর্মটি সঠিকভাবে পূরণ করুন এবং স্প্যাম এড়িয়ে চলুন। ধন্যবাদ!"
+      },
+      "ok": {
+        "title": "ইমেইল পাঠানো হয়েছে",
+        "description": "আমি যত দ্রুত সম্ভব আপনাকে উত্তর দেব!"
+      },
+      "error": {
+        "title": "ত্রুটি",
+        "description": "ইমেইল জমা দেওয়ার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
+      },
+      "card-description": "অনুগ্রহ করে নিচের ফর্মটি পূরণ করুন, আমি যত দ্রুত সম্ভব আপনাকে উত্তর দেব।",
+      "first-name": "প্রথম নাম",
+      "first-name-placeholder": "আপনার প্রথম নাম",
+      "last-name": "শেষ নাম",
+      "last-name-placeholder": "আপনার শেষ নাম",
+      "email-placeholder": "আপনার ইমেইল ঠিকানা",
+      "message": "বার্তা",
+      "message-placeholder": "এখানে আপনার বার্তা লিখুন...",
+      "submit": "জমা দিন",
+      "validation": {
+        "first-name": {
+          "min": "প্রথম নাম কমপক্ষে ২ অক্ষরের হতে হবে।",
+          "max": "প্রথম নাম ৫০ অক্ষরের কম হতে হবে।",
+          "regex": "প্রথম নাম শুধুমাত্র অক্ষর থাকতে হবে।"
+        },
+        "last-name": {
+          "min": "শেষ নাম কমপক্ষে ২ অক্ষরের হতে হবে।",
+          "max": "শেষ নাম ৫০ অক্ষরের কম হতে হবে।",
+          "regex": "শেষ নাম শুধুমাত্র অক্ষর থাকতে হবে।"
+        },
+        "email": {
+          "email": "ইমেইল একটি বৈধ ইমেইল ঠিকানা হতে হবে।",
+          "min": "ইমেইল কমপক্ষে ৫ অক্ষরের হতে হবে।",
+          "max": "ইমেইল ১০০ অক্ষরের কম হতে হবে।"
+        },
+        "message": {
+          "min": "বার্তা কমপক্ষে ১০ অক্ষরের হতে হবে।",
+          "max": "বার্তা ৫০০ অক্ষরের কম হতে হবে।",
+          "refine": "বার্তায় কোনো URL থাকা যাবে না।"
+        }
+      }
+    }
+  },
+  "pagination": {
+    "next": "পরবর্তী",
+    "previous": "পূর্ববর্তী"
+  },
+  "footer": {
+    "copyrights": "সর্বস্বত্ব সংরক্ষিত।"
+  },
+  "lang-switcher": {
+    "label": "ভাষা",
+    "options": {
+      "en": "ইংরেজি",
+      "bn": "বাংলা"
+    }
+  },
+  "mode-toggle": {
+    "light": "হালকা",
+    "dark": "গাঢ়",
+    "system": "সিস্টেম",
+    "label": "থিম"
+  },
+  "not-found": {
+    "title": "পেজটি পাওয়া যায়নি",
+    "description": "অভিনন্দন! আপনি এমন একটি পেজ খুঁজে পেয়েছেন যা নেই। 🎉",
+    "button": "হোমপেজে ফিরে যান"
+  }
+}

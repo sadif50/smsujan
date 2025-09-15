@@ -1,0 +1,226 @@
+{
+  "header": {
+    "about": {
+      "title": "About",
+      "label": "about"
+    },
+    "career": {
+      "title": "Career",
+      "label": "career"
+    },
+    "projects": {
+      "title": "Projects",
+      "label": "projects"
+    },
+    "contact": {
+      "title": "Contact",
+      "label": "contact"
+    },
+    "settings": "Settings"
+  },
+  "hero": {
+    "available": "Available",
+    "about": {
+      "title": "Full-Stack JavaScript Developer | Shopify App Specialist | Backend Engineering Enthusiast. Based in Dhaka, Bangladesh 🇧🇩",
+      "description": "Motivated full-stack developer with hands-on experience in Shopify app development, scalable backend solutions, and modern JavaScript frameworks. Passionate about solving complex problems, mentoring junior developers, and building high-performance applications that create real-world impact. Focused on transitioning deeper into backend engineering and AI-driven technologies."
+    }
+  },
+  "career": {
+    "title": "Career & Works",
+    "viewMore": "View more",
+    "companies": [
+      {
+        "company": "Octidev",
+        "link": "https://octidev.com",
+        "badges": ["On-site", "Full-time"],
+        "jobs": [
+          {
+            "title": "Software Engineer",
+            "start": "Jan, 2025",
+            "end": "Present",
+            "description": [
+              "Led a small team of developers to deliver core features for Shopify apps using Remix.js, GraphQL, Sequelize, Prisma, and PostgreSQL.",
+              "Directed and facilitated daily standup meetings to maintain team alignment and progress.",
+              "Mentored junior developers through code reviews, pair programming, and knowledge-sharing sessions.",
+              "Conducted technical interviews and contributed to hiring decisions for junior and intern roles.",
+              "Collaborated with product and design teams to build scalable, high-performance app features."
+            ]
+          }
+        ]
+      },
+      {
+        "company": "DevSpike",
+        "link": "https://devspike.com",
+        "badges": ["On-site", "Full-time"],
+        "jobs": [
+          {
+            "title": "Software Engineer",
+            "start": "Jul, 2023",
+            "end": "Dec, 2024",
+            "description": [
+              "Developed the frontend of a complete ticketing system using Ant Design with seamless GraphQL API integration via Apollo Client.",
+              "Wrote unit tests and mocked frontend APIs using Jest and React Testing Library to ensure UI reliability and functionality.",
+              "Tested the Paperturn flipbook platform's frontend thoroughly with Jest and React Testing Library.",
+              "Contributed new features and enhancements to BDShows using Vue.js, Nuxt.js, and Sequelize."
+            ]
+          },
+          {
+            "title": "Frontend Developer",
+            "start": "Jan, 2023",
+            "end": "Jun, 2023",
+            "description": [
+              "Built responsive frontend applications with modern JavaScript frameworks.",
+              "Collaborated closely with backend developers to ensure smooth integration.",
+              "Participated in team discussions and agile processes to deliver on time."
+            ]
+          }
+        ]
+      },
+      {
+        "company": "Freelance IT Lab",
+        "link": "https://freelanceitlab.com",
+        "badges": ["On-site", "Full-time"],
+        "jobs": [
+          {
+            "title": "Web Designer",
+            "start": "Apr, 2018",
+            "end": "Mar, 2020",
+            "description": [
+              "Designed and developed responsive web interfaces using HTML5, CSS3, Bootstrap, and JavaScript.",
+              "Built static and dynamic websites with PHP ensuring cross-browser compatibility and mobile responsiveness.",
+              "Managed hosting environments via cPanel, including website deployment, email configuration, and database setup.",
+              "Collaborated with clients to gather requirements and deliver customized website solutions."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  "projects": {
+    "title": "Projects & Crafts",
+    "not-found": "No projects found",
+    "preview": "Preview",
+    "github": "GitHub",
+    "items": [
+      {
+        "title": "Paperturn - Flipbook Platform",
+        "tags": [
+          { "name": "CSS", "icon": "CSSIcon" },
+          { "name": "HTML", "icon": "HTMLIcon" },
+          { "name": "JavaScript", "icon": "JavaScriptIcon" },
+          { "name": "React", "icon": "ReactIcon" },
+          { "name": "Redux", "icon": "ReduxIcon" },
+          { "name": "TypeScript", "icon": "TypeScriptIcon" }
+        ],
+        "description": "A digital publishing platform that converts PDFs into interactive flipbooks with multimedia support. I wrote unit tests to ensure stability and maintain code quality.",
+        "link": {
+          "preview": "https://www.paperturn.com/"
+        },
+        "image": "/projects/images/paperturn.png"
+      },
+      {
+        "title": "PodcastingBox - AI Podcast Platform",
+        "tags": [
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "Shadcn/ui", "icon": "ShadcnIcon" },
+          { "name": "Node.js", "icon": "NodeJSIcon" }
+        ],
+        "description": "An AI-powered podcast creation platform with script generation, voice cloning, and multi-voice narration. I built the full frontend including a custom-designed audio player and integrated ElevenLabs API.",
+        "link": {
+          "preview": "https://podcastingbox.com/"
+        },
+        "image": "/projects/images/podcastingbox.png"
+      },
+      {
+        "title": "Latest News - Aggregated News Platform",
+        "tags": [
+          { "name": "Next.js", "icon": "NextJSIcon" },
+          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
+          { "name": "Node.js", "icon": "NodeJSIcon" }
+        ],
+        "description": "A platform that aggregates top Bangladeshi and international news. Built with a Netlify scheduled function to fetch, process, and store RSS feed data in MongoDB.",
+        "link": {
+          "preview": "https://news-of-world.netlify.app/"
+        },
+        "image": "/projects/images/latest-news.png"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact me",
+    "description": "Feel free to reach out to me for questions, inquiries, or collaborations. Open to new opportunities and challenges.",
+    "form": {
+      "message-watch": "Message must not contain URLs",
+      "on-submit": {
+        "title": "Spam detected",
+        "description": "Please, fill out the form correctly and without spam. Thanks!"
+      },
+      "ok": {
+        "title": "Email sent",
+        "description": "I will get back to you as soon as possible!"
+      },
+      "error": {
+        "title": "Error",
+        "description": "There was an error while submitting the email. Please try again later."
+      },
+      "card-description": "Please, fill out the form below and I'll get back to you as soon as possible.",
+      "first-name": "First name",
+      "first-name-placeholder": "Your first name",
+      "last-name": "Last name",
+      "last-name-placeholder": "Your last name",
+      "email-placeholder": "Your email address",
+      "message": "Message",
+      "message-placeholder": "Enter your message here...",
+      "submit": "Submit",
+      "validation": {
+        "first-name": {
+          "min": "First name must be at least 2 characters.",
+          "max": "First name must be less than 50 characters.",
+          "regex": "First name must contain only letters."
+        },
+        "last-name": {
+          "min": "Last name must be at least 2 characters.",
+          "max": "Last name must be less than 50 characters.",
+          "regex": "Last name must contain only letters."
+        },
+        "email": {
+          "email": "Email must be a valid email address.",
+          "min": "Email must be at least 5 characters.",
+          "max": "Email must be less than 100 characters."
+        },
+        "message": {
+          "min": "Message must be at least 10 characters.",
+          "max": "Message must be less than 500 characters.",
+          "refine": "Message must not contain URLs."
+        }
+      }
+    }
+  },
+  "pagination": {
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "footer": {
+    "copyrights": "All rights reserved."
+  },
+  "lang-switcher": {
+    "label": "Language",
+    "options": {
+      "en": "English",
+      "bn": "Bengali"
+    }
+  },
+  "mode-toggle": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "label": "Theme"
+  },
+  "not-found": {
+    "title": "404",
+    "description": "Congratulations! You found a page that doesn't exist. 🎉",
+    "button": "Go back home"
+  }
+}
