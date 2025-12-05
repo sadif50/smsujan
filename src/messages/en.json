@@ -146,6 +146,22 @@
     "github": "GitHub",
     "items": [
       {
+        "title": "SpeedCart – Shopify Cart & Abandoned Recovery App",
+        "tags": [
+          { "name": "Remix.js", "icon": "ReactIcon" },
+          { "name": "Node.js", "icon": "NodeJSIcon" },
+          { "name": "GraphQL", "icon": "GraphQLIcon" },
+          { "name": "Prisma", "icon": "TypeScriptIcon" },
+          { "name": "PostgreSQL", "icon": "TypeScriptIcon" },
+          { "name": "Shopify App Extensions", "icon": "ReactIcon" },
+          { "name": "Shopify Polaris", "icon": "ReactIcon" }
+        ],
+        "description": "Led development of SpeedCart’s abandoned cart recovery system — building backend automation and optimizing Shopify cart sections and app extensions for performance and conversions.",
+        "link": {
+          "preview": "https://apps.shopify.com/speed-cart-drawer-abandon-cart"
+        }
+      },
+      {
         "title": "Paperturn - Flipbook Platform",
         "tags": [
           { "name": "CSS", "icon": "CSSIcon" },

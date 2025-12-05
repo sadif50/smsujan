@@ -146,6 +146,22 @@
     "github": "GitHub",
     "items": [
       {
+        "title": "SpeedCart – Shopify Cart & Abandoned Recovery App",
+        "tags": [
+          { "name": "Remix.js", "icon": "ReactIcon" },
+          { "name": "Node.js", "icon": "NodeJSIcon" },
+          { "name": "GraphQL", "icon": "GraphQLIcon" },
+          { "name": "Prisma", "icon": "TypeScriptIcon" },
+          { "name": "PostgreSQL", "icon": "TypeScriptIcon" },
+          { "name": "Shopify App Extensions", "icon": "ReactIcon" },
+          { "name": "Shopify Polaris", "icon": "ReactIcon" }
+        ],
+        "description": "SpeedCart-এর abandoned cart recovery সিস্টেম ডেভেলপমেন্টে নেতৃত্ব দিয়েছি — ব্যাকএন্ড অটোমেশন তৈরি এবং পারফরম্যান্স ও কনভার্সন বাড়াতে Shopify cart sections ও app extensions অপ্টিমাইজ করেছি।",
+        "link": {
+          "preview": "https://apps.shopify.com/speed-cart-drawer-abandon-cart"
+        }
+      },
+      {
         "title": "BaseHub - Next.js blog",
         "tags": [
           { "name": "BaseHub", "icon": "BasehubIcon" },
