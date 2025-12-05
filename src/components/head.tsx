@@ -88,10 +88,30 @@ const websiteSchema = {
 }
 
 export function Head({ metadata }: { metadata: Metadata }) {
+  // Handle title that can be string or object with default/template
+  const getTitle = (): string => {
+    if (!metadata.title) return "S M SUJAN | Portfolio";
+    if (typeof metadata.title === "string") return metadata.title;
+    if (typeof metadata.title === "object") {
+      // Check for 'default' property and ensure it's a string
+      const titleObj = metadata.title as {
+        default?: string;
+        template?: string;
+      };
+      if (titleObj.default && typeof titleObj.default === "string") {
+        return titleObj.default;
+      }
+    }
+    return "S M SUJAN | Portfolio";
+  };
+
+  const title = getTitle();
+  const description = metadata.description?.toString() || "";
+
   return (
     <head>
-      <title>{metadata.title?.toString()}</title>
-      <meta name="description" content={metadata.description?.toString()} />
+      <title>{title}</title>
+      <meta name="description" content={description} />
 
       <meta charSet="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -109,11 +129,8 @@ export function Head({ metadata }: { metadata: Metadata }) {
         content="S M SUJAN, SM SUJAN, smsujan, sadif50, Full-Stack Developer Bangladesh, Shopify App Developer, Shopify Developer Bangladesh, JavaScript Developer Bangladesh, React Developer Bangladesh, Next.js Developer, Remix.js Developer, Node.js Developer Bangladesh, GraphQL Developer, Prisma Developer, PostgreSQL Developer, TypeScript Developer, Senior Software Developer Bangladesh, Web Developer Mymensingh, E-commerce Developer, Backend Developer Bangladesh, Frontend Developer Bangladesh, Hire Shopify Developer, Freelance JavaScript Developer Bangladesh"
       />
 
-      <meta property="og:title" content={metadata.title?.toString()} />
-      <meta
-        property="og:description"
-        content={metadata.description?.toString()}
-      />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
       <meta property="og:url" content="https://smsujan.vercel.app" />
       <meta property="og:site_name" content="S M SUJAN - Portfolio" />
       <meta property="og:type" content="website" />
@@ -131,11 +148,8 @@ export function Head({ metadata }: { metadata: Metadata }) {
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:creator" content="@sadif50" />
-      <meta name="twitter:title" content={metadata.title?.toString()} />
-      <meta
-        name="twitter:description"
-        content={metadata.description?.toString()}
-      />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
       <meta
         name="twitter:image"
         content="https://smsujan.vercel.app/opengraph-image.png"
