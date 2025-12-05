@@ -34,6 +34,23 @@
     "viewMore": "View more",
     "companies": [
       {
+        "company": "Normalize",
+        "link": "https://usenormalize.com",
+        "badges": ["Remote", "Contract"],
+        "jobs": [
+          {
+            "title": "Software Engineer",
+            "start": "September, 2025",
+            "end": "Present",
+            "description": [
+              "Communicated directly with the project owner to provide progress updates, gather feedback, and align development goals.",
+              "Led a small team of interns and mentored junior developers through code reviews, pair programming, and structured knowledge-sharing sessions.",
+              "Designed scalable system architecture and high-performance software features to support long-term product growth."
+            ]
+          }
+        ]
+      },
+      {
         "company": "Octidev",
         "link": "https://octidev.com",
         "badges": ["On-site", "Full-time"],
@@ -41,7 +58,7 @@
           {
             "title": "Software Engineer",
             "start": "Jan, 2025",
-            "end": "Present",
+            "end": "Jul, 2025",
             "description": [
               "Led a small team of developers to deliver core features for Shopify apps using Remix.js, GraphQL, Sequelize, Prisma, and PostgreSQL.",
               "Directed and facilitated daily standup meetings to maintain team alignment and progress.",
