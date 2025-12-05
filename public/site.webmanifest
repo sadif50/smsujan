@@ -1,6 +1,8 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "S M SUJAN | Full-Stack JavaScript Developer",
+  "short_name": "S M SUJAN",
+  "description": "Portfolio of S M SUJAN - Full-Stack JavaScript Developer & Shopify App Specialist based in Bangladesh",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

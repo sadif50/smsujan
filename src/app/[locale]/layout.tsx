@@ -19,9 +19,22 @@ import { cn } from '@/lib/utils'
 import '../styles/globals.css'
 
 const metadata: Metadata = {
-  title: 'Portfolio | S M SUJAN',
-  description: 'My personal portfolio: showcasing my work and skills.'
-}
+  title: {
+    default:
+      "S M SUJAN | Full-Stack JavaScript Developer & Shopify App Specialist",
+    template: "%s | S M SUJAN",
+  },
+  description:
+    "S M SUJAN (SM SUJAN) - Full-Stack JavaScript Developer specializing in Shopify App Development, Next.js, Remix, React, Node.js. Senior Software Developer based in Mymensingh, Bangladesh.",
+  metadataBase: new URL("https://smsujan.vercel.app"),
+  creator: "S M SUJAN",
+  publisher: "S M SUJAN",
+  formatDetection: {
+    email: false,
+    telephone: false,
+  },
+  category: "technology",
+};
 
 export default async function RootLayout({
   children,
