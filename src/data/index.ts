@@ -86,10 +86,11 @@ export const iconMap: Record<string, IconComponent> = {
 
 export const BLOG_POSTS = [
   {
-    id: '1',
-    slug: 'getting-started-with-nextjs-14',
-    title: 'Getting Started with Next.js 14: A Complete Guide',
-    excerpt: 'Learn how to build modern web applications with Next.js 14, covering the latest features and best practices.',
+    id: "1",
+    slug: "getting-started-with-nextjs-14",
+    title: "Getting Started with Next.js 14: A Complete Guide",
+    excerpt:
+      "Learn how to build modern web applications with Next.js 14, covering the latest features and best practices.",
     content: `# Getting Started with Next.js 14: A Complete Guide
 
 Next.js 14 brings exciting new features and improvements that make building React applications even more powerful and developer-friendly. In this comprehensive guide, we'll explore the key features and how to get started.
@@ -121,17 +122,18 @@ npm run dev
 - **Built-in SEO**: Metadata API for better search engine optimization
 
 Next.js 14 continues to be the go-to framework for production-ready React applications.`,
-    publishedAt: '2025-08-15T10:00:00Z',
-    author: 'S M SUJAN',
-    tags: ['Next.js', 'React', 'Web Development', 'JavaScript'],
+    publishedAt: "2025-08-15T10:00:00Z",
+    author: "S M SUJAN",
+    tags: ["Next.js", "React", "Web Development", "JavaScript"],
     readTime: 5,
-    featured: true
+    featured: false,
   },
   {
-    id: '2',
-    slug: 'typescript-tips-for-react-developers',
-    title: 'TypeScript Tips for React Developers',
-    excerpt: 'Essential TypeScript patterns and tips that every React developer should know to write better, type-safe code.',
+    id: "2",
+    slug: "typescript-tips-for-react-developers",
+    title: "TypeScript Tips for React Developers",
+    excerpt:
+      "Essential TypeScript patterns and tips that every React developer should know to write better, type-safe code.",
     content: `# TypeScript Tips for React Developers
 
 TypeScript has become an essential tool for React development, providing type safety and better developer experience. Here are some essential tips every React developer should know.
@@ -215,17 +217,18 @@ function List<T>({ items, renderItem }: ListProps<T>) {
 \`\`\`
 
 These patterns will help you write more maintainable and type-safe React applications.`,
-    publishedAt: '2025-07-10T14:30:00Z',
-    author: 'S M SUJAN',
-    tags: ['TypeScript', 'React', 'Web Development', 'JavaScript'],
+    publishedAt: "2025-07-10T14:30:00Z",
+    author: "S M SUJAN",
+    tags: ["TypeScript", "React", "Web Development", "JavaScript"],
     readTime: 7,
-    featured: false
+    featured: false,
   },
   {
-    id: '3',
-    slug: 'building-scalable-shopify-apps',
-    title: 'Building Scalable Shopify Apps: Best Practices',
-    excerpt: 'Learn the best practices for developing robust and scalable Shopify applications that can handle enterprise-level traffic.',
+    id: "3",
+    slug: "building-scalable-shopify-apps",
+    title: "Building Scalable Shopify Apps: Best Practices",
+    excerpt:
+      "Learn the best practices for developing robust and scalable Shopify applications that can handle enterprise-level traffic.",
     content: `# Building Scalable Shopify Apps: Best Practices
 
 Building Shopify apps that can scale to serve thousands of merchants requires careful planning and adherence to best practices. Here's what I've learned from building production Shopify apps.
@@ -285,17 +288,18 @@ Implement comprehensive monitoring:
 - User behavior analytics
 
 Building scalable Shopify apps requires attention to these details from the start.`,
-    publishedAt: '2025-06-05T09:15:00Z',
-    author: 'S M SUJAN',
-    tags: ['Shopify', 'Node.js', 'Scalability', 'E-commerce'],
+    publishedAt: "2025-06-05T09:15:00Z",
+    author: "S M SUJAN",
+    tags: ["Shopify", "Node.js", "Scalability", "E-commerce"],
     readTime: 8,
-    featured: true
+    featured: false,
   },
   {
-    id: '4',
-    slug: 'ai-powered-development-tools-2025',
-    title: 'AI-Powered Development Tools Transforming Code in 2025',
-    excerpt: 'Explore the latest AI tools revolutionizing software development, from GitHub Copilot to AI-driven testing and deployment automation.',
+    id: "4",
+    slug: "ai-powered-development-tools-2025",
+    title: "AI-Powered Development Tools Transforming Code in 2025",
+    excerpt:
+      "Explore the latest AI tools revolutionizing software development, from GitHub Copilot to AI-driven testing and deployment automation.",
     content: `# AI-Powered Development Tools Transforming Code in 2025
 
 The software development landscape has been dramatically transformed by AI tools in 2025. As someone working in the industry, I've witnessed firsthand how these tools are reshaping our daily workflows and productivity.
@@ -369,10 +373,58 @@ The future of AI in development looks even more promising:
 As we embrace these tools, the key is finding the right balance between AI assistance and human creativity. The goal isn't to replace developers but to amplify our capabilities and free us to focus on solving complex problems.
 
 The developers who thrive in 2025 and beyond will be those who learn to work effectively with AI as a powerful collaborator.`,
-    publishedAt: '2025-09-10T16:20:00Z',
-    author: 'S M SUJAN',
-    tags: ['AI', 'Developer Tools', 'Productivity', 'GitHub Copilot', 'Automation'],
+    publishedAt: "2025-09-10T16:20:00Z",
+    author: "S M SUJAN",
+    tags: [
+      "AI",
+      "Developer Tools",
+      "Productivity",
+      "GitHub Copilot",
+      "Automation",
+    ],
     readTime: 6,
-    featured: true
-  }
-]
+    featured: false,
+  },
+  {
+    id: "5",
+    slug: "journey-frontend-to-full-stack",
+    title: "My Journey from Frontend Developer to Full-Stack Engineer",
+    excerpt:
+      "A candid story of moving from UI-focused work to owning systems end-to-end — practical lessons, key moments, and what full‑stack really means.",
+    content: `# My Journey from Frontend Developer to Full-Stack Engineer
+
+I started out focused on the frontend — building interfaces, improving user experiences, and enjoying the visual side of development. Over time, I realized I wanted to understand and shape more than what users see. I wanted to design how the whole system works.
+
+That curiosity slowly pushed me toward the backend.
+
+I began learning Node.js, Express, GraphQL, Prisma, PostgreSQL, and API design. I started taking ownership of backend tasks at work—first small features, then full modules, and eventually complete systems.
+
+## Pivotal Moments
+
+- Building full features in Shopify apps using Remix, GraphQL, Prisma
+- Designing backend logic for PodcastingBox, including voice processing, Stripe payments & audio workflows
+- Leading backend development for abandoned cart automation in SpeedCart
+- Working on scalable architectures and mentoring junior devs
+
+Today, I work comfortably across the stack — from UI to database modeling to system architecture.
+
+The shift changed how I think as an engineer. Being full‑stack isn’t about knowing everything. It’s about staying curious, adapting quickly, and being willing to learn continuously.
+
+I’m still learning and improving. If you’re transitioning too, keep going — small steps compound. Feel free to reach out; I’m always happy to share and learn.
+`,
+    publishedAt: "2025-12-06T12:00:00Z",
+    author: "S M SUJAN",
+    tags: [
+      "Career",
+      "Full-Stack",
+      "Frontend",
+      "Backend",
+      "Node.js",
+      "Remix",
+      "Prisma",
+      "GraphQL",
+    ],
+    readTime: 5,
+    featured: true,
+  },
+];
