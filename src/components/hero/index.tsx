@@ -66,7 +66,11 @@ export function Hero() {
 
       <div className="flex flex-col font-mono gap-4 dark:text-neutral-200 text-neutral-800 text-pretty">
         <h2>{t("hero.about.title")}</h2>
-        <h3>{t("hero.about.description")}</h3>
+        {String(t("hero.about.description"))
+          .split("\n\n")
+          .map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
       </div>
 
       <nav className="flex gap-x-4 pt-4">
