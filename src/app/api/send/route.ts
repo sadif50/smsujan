@@ -13,33 +13,30 @@ export async function POST(request: Request) {
     (await request.json()) as ContactEmailTemplateProps
 
   try {
+    const fromAddress =
+      process.env.RESEND_FROM || "S M SUJAN <onboarding@resend.dev>";
+    const toAddress = process.env.CONTACT_TO || "smsujon50@gmail.com";
     const { data, error } = await resend.emails.send({
-      from: 'S M SUJAN <resend@emapeire.xyz>',
-      to: 'smsujon50@gmail.com',
-      subject: 'Message from contact form',
+      from: fromAddress,
+      to: toAddress,
+      subject: "Message from contact form",
       react: ContactEmailTemplate({
         firstName,
         lastName,
         email,
-        message
-      })
-    })
+        message,
+      }),
+    });
 
     if (error) {
-      return NextResponse.json({
-        status: 500,
-        body: { message: 'Error sending email' }
-      })
+      return NextResponse.json(
+        { message: "Error sending email", error },
+        { status: 500 }
+      );
     }
 
-    return NextResponse.json({
-      status: 200,
-      body: { message: data }
-    })
+    return NextResponse.json({ message: data }, { status: 200 });
   } catch (error) {
-    return NextResponse.json({
-      status: 500,
-      body: { message: error }
-    })
+    return NextResponse.json({ message: error }, { status: 500 });
   }
 }
