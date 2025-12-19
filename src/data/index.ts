@@ -1,63 +1,63 @@
-import { GitHubIcon } from '@/components/icons/github'
-import { LinkedInIcon } from '@/components/icons/linkedin'
-import { XIcon } from '@/components/icons/x'
-import { CSSIcon } from '@/components/icons/tags/css'
-import { HTMLIcon } from '@/components/icons/tags/html'
-import { JavaScriptIcon } from '@/components/icons/tags/javascript'
-import { NextJSIcon } from '@/components/icons/tags/nextjs'
-import { OpenAIIcon } from '@/components/icons/tags/openai'
-import { ReactIcon } from '@/components/icons/tags/react'
-import { SWCIcon } from '@/components/icons/tags/swc'
-import { TypeScriptIcon } from '@/components/icons/tags/typescript'
-import { ViteIcon } from '@/components/icons/tags/vite'
-import { ShadcnIcon } from '@/components/icons/tags/shadcn-ui'
-import { TailwindCSSIcon } from '@/components/icons/tags/tailwind-css'
-import { AstroIcon } from '@/components/icons/tags/astro'
-import { SvelteIcon } from '@/components/icons/tags/svelte'
-import { NodeJSIcon } from '@/components/icons/tags/nodejs'
-import { VitestIcon } from '@/components/icons/tags/vitest'
-import { BootstrapIcon } from '@/components/icons/tags/bootstrap'
-import { SupabaseIcon } from '@/components/icons/tags/supabase'
-import { ReduxIcon } from '@/components/icons/tags/redux'
-import { PNPMIcon } from '@/components/icons/tags/pnpm'
-import { VercelIcon } from '@/components/icons/tags/vercel'
-import { BasehubIcon } from '@/components/icons/tags/basehub'
-import { GraphQLIcon } from '@/components/icons/tags/graphql'
-import { FileTextIcon, LinkIcon, MailIcon } from 'lucide-react'
-import type { IconComponent } from '@/types'
+import { GitHubIcon } from "@/components/icons/github";
+import { LinkedInIcon } from "@/components/icons/linkedin";
+import { XIcon } from "@/components/icons/x";
+import { CSSIcon } from "@/components/icons/tags/css";
+import { HTMLIcon } from "@/components/icons/tags/html";
+import { JavaScriptIcon } from "@/components/icons/tags/javascript";
+import { NextJSIcon } from "@/components/icons/tags/nextjs";
+import { OpenAIIcon } from "@/components/icons/tags/openai";
+import { ReactIcon } from "@/components/icons/tags/react";
+import { SWCIcon } from "@/components/icons/tags/swc";
+import { TypeScriptIcon } from "@/components/icons/tags/typescript";
+import { ViteIcon } from "@/components/icons/tags/vite";
+import { ShadcnIcon } from "@/components/icons/tags/shadcn-ui";
+import { TailwindCSSIcon } from "@/components/icons/tags/tailwind-css";
+import { AstroIcon } from "@/components/icons/tags/astro";
+import { SvelteIcon } from "@/components/icons/tags/svelte";
+import { NodeJSIcon } from "@/components/icons/tags/nodejs";
+import { VitestIcon } from "@/components/icons/tags/vitest";
+import { BootstrapIcon } from "@/components/icons/tags/bootstrap";
+import { SupabaseIcon } from "@/components/icons/tags/supabase";
+import { ReduxIcon } from "@/components/icons/tags/redux";
+import { PNPMIcon } from "@/components/icons/tags/pnpm";
+import { VercelIcon } from "@/components/icons/tags/vercel";
+import { BasehubIcon } from "@/components/icons/tags/basehub";
+import { GraphQLIcon } from "@/components/icons/tags/graphql";
+import { FileTextIcon, LinkIcon, MailIcon } from "lucide-react";
+import type { IconComponent } from "@/types";
 
 export const AVATAR = {
-  name: 'S M SUJAN',
-  initials: 'SM'
-}
+  name: "S M SUJAN",
+  initials: "SM",
+};
 
 export const LINKS = [
   {
-    title: 'GitHub',
-    url: 'https://github.com/sadif50',
-    icon: GitHubIcon
+    title: "GitHub",
+    url: "https://github.com/sadif50",
+    icon: GitHubIcon,
   },
   {
-    title: 'LinkedIn',
-    url: 'https://linkedin.com/in/sadif50',
-    icon: LinkedInIcon
+    title: "LinkedIn",
+    url: "https://linkedin.com/in/sadif50",
+    icon: LinkedInIcon,
   },
   {
-    title: 'X (Twitter)',
-    url: 'https://x.com/sadif50',
-    icon: XIcon
+    title: "X (Twitter)",
+    url: "https://x.com/sadif50",
+    icon: XIcon,
   },
   {
-    title: 'Email',
-    url: 'mailto:smsujon50@gmail.com',
-    icon: MailIcon
+    title: "Email",
+    url: "mailto:smsujon50@gmail.com",
+    icon: MailIcon,
   },
   {
-    title: 'CV (Resume)',
-    url: 'https://drive.google.com/file/d/1LSFQacWEFmTYxxvdEi8Bh5t4D2jZepMt/view?usp=sharing',
-    icon: FileTextIcon
+    title: "CV (Resume)",
+    url: "https://drive.google.com/file/d/1LSFQacWEFmTYxxvdEi8Bh5t4D2jZepMt/view?usp=sharing",
+    icon: FileTextIcon,
   },
-]
+];
 
 export const iconMap: Record<string, IconComponent> = {
   CSSIcon,
@@ -81,8 +81,8 @@ export const iconMap: Record<string, IconComponent> = {
   PNPMIcon,
   VercelIcon,
   BasehubIcon,
-  GraphQLIcon
-}
+  GraphQLIcon,
+};
 
 export const BLOG_POSTS = [
   {
@@ -425,6 +425,97 @@ I’m still learning and improving. If you’re transitioning too, keep going �
       "GraphQL",
     ],
     readTime: 5,
+    featured: true,
+  },
+  {
+    id: "6",
+    slug: "interview-communication-growth",
+    title: "What a Non-Technical Interview Taught Me About Communication",
+    excerpt:
+      "A candid reflection on a non-technical interview that exposed a communication gap — what went wrong, what I learned, and how I’m fixing it.",
+    content: `# What a Non-Technical Interview Taught Me About Communication
+
+Recently, I went through an interview that wasn’t technical at all.  
+No JavaScript questions. No React problems. No system design.
+
+It was purely about communication — how I think, how I explain ideas, and how I express myself in English under pressure.
+
+And honestly, it didn’t go well.
+
+## What Went Wrong
+
+I realized something uncomfortable during the interview.  
+While I was thinking clearly in my head, translating those thoughts into spoken English slowed me down. I lost words, jumped between ideas, and sometimes went off track.
+
+At one point, the interviewer told me that my answers sounded *robotic*.
+
+That feedback hurt — but it was also honest.
+
+By the end of the session, it was clear that my performance ranked at the bottom among the candidates interviewed that day. Not because I lacked knowledge, but because I couldn’t communicate my thoughts clearly in that moment.
+
+## A Hard but Valuable Realization
+
+This interview forced me to face a truth I had been avoiding:
+
+Knowing something and explaining it clearly are two different skills.
+
+In technical roles, especially senior ones, communication is not optional. It’s how you:
+- Share ideas
+- Collaborate with teammates
+- Explain decisions
+- Earn trust
+
+Technical skill may get you shortlisted, but communication decides how far you go.
+
+## Understanding the Root Cause
+
+The problem wasn’t grammar or vocabulary.
+
+It was pressure.
+
+Trying to think, translate, and speak at the same time caused me to rush. I focused on correctness instead of clarity. As a result, my answers lacked structure and flow.
+
+Once I understood that, the experience stopped feeling like a failure and started feeling like a lesson.
+
+## What I’m Doing Differently Now
+
+I’ve started working intentionally on how I communicate, not just what I know:
+
+- Slowing down before answering
+- Structuring responses instead of speaking immediately
+- Thinking in simple sentences
+- Explaining ideas using real experiences, not definitions
+- Practicing speaking out loud, not silently
+
+These are skills — and skills can be trained.
+
+## Why This Experience Matters
+
+This interview didn’t question my ability as an engineer.  
+It highlighted the next area where I need to grow.
+
+Career growth isn’t only about learning new technologies. Sometimes, it’s about learning how to present the knowledge you already have.
+
+I’m grateful for the feedback, even though it was uncomfortable. It gave me clarity and direction.
+
+## Moving Forward
+
+I’m treating this experience as a turning point, not a setback.
+
+I’ll keep improving — not just as a developer who writes code, but as a professional who can communicate ideas clearly, calmly, and confidently.
+
+Growth often begins where comfort ends.
+`,
+    publishedAt: "2025-12-18T12:00:00Z",
+    author: "S M SUJAN",
+    tags: [
+      "Career",
+      "Interview",
+      "Communication",
+      "Personal Growth",
+      "Software Engineering",
+    ],
+    readTime: 4,
     featured: true,
   },
 ];
