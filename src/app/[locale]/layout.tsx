@@ -38,35 +38,36 @@ const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  params: { locale }
+  params,
 }: {
-  children: React.ReactNode
-  params: { locale: Locale }
+  children: React.ReactNode;
+  params: Promise<{ locale: Locale }>;
 }) {
-  const messages = await getMessages()
+  const { locale } = await params;
+  const messages = await getMessages();
 
   return (
     <html
       lang={locale}
       className={cn(
-        'min-h-screen bg-background font-sans antialiased overflow-y-scroll',
+        "min-h-screen bg-background font-sans antialiased overflow-y-scroll",
         GeistSans.variable,
         GeistMono.variable
       )}
       suppressHydrationWarning
     >
       <Head metadata={metadata} />
-      <body className='w-full'>
+      <body className="w-full">
         <NextIntlClientProvider messages={messages}>
           <ViewTransitions>
             <ThemeProvider
-              attribute='class'
-              defaultTheme='system'
+              attribute="class"
+              defaultTheme="system"
               enableSystem
               disableTransitionOnChange
             >
               <TooltipProvider>
-                <main className='flex flex-col items-center justify-center min-h-screen pt-24 pb-8 px-4'>
+                <main className="flex flex-col items-center justify-center min-h-screen pt-24 pb-8 px-4">
                   <Header />
                   {children}
                   <Footer />
@@ -81,5 +82,5 @@ export default async function RootLayout({
         </NextIntlClientProvider>
       </body>
     </html>
-  )
+  );
 }
