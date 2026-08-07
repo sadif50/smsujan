@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
 import { Career } from "@/components/career";
+import { pageMetadata } from "@/lib/seo";
+import type { Locale } from "@/i18n";
 
-export const metadata: Metadata = {
-  title: "Career & Experience | S M SUJAN - Shopify App Developer",
-  description:
-    "Professional experience of S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer with 3+ years building COD checkout, upsell, and abandoned-cart recovery apps. Work history at Normalize, OctiDev, DevSpike, and Freelance IT Lab.",
-  keywords: [
+const KEYWORDS = [
     "S M SUJAN career",
     "S M SUJAN experience",
     "S M SUJAN work history",
@@ -21,14 +20,25 @@ export const metadata: Metadata = {
     "Normalize developer",
     "OctiDev developer",
     "DevSpike developer",
-  ],
-  openGraph: {
-    title: "Career & Experience | S M SUJAN",
-    description:
-      "Professional journey of S M SUJAN - from Web Designer and Frontend Developer to Shopify App Developer & Full-Stack JavaScript Engineer building scalable systems.",
-    type: "profile",
-  },
-};
+];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  return pageMetadata({
+    path: "/career",
+    locale,
+    title: t("seo.career.title"),
+    description: t("seo.career.description"),
+    keywords: KEYWORDS,
+    ogType: "profile",
+  });
+}
 
 export default function CareerPage() {
   return (

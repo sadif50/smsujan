@@ -1,38 +1,47 @@
 import type { MetadataRoute } from 'next'
 import { BLOG_POSTS } from '@/data'
+import { locales } from '@/i18n'
+import { absoluteUrl, withLocale } from '@/lib/seo'
 
-const BASE_URL = 'https://smsujan.vercel.app'
-const locales = ['en', 'bn']
-
+/**
+ * Lists the canonical URL of every page in every locale. Entries must never
+ * redirect, so paths are locale-prefixed the same way the middleware serves
+ * them (English unprefixed, Bengali under `/bn`).
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Generate URLs for both locales
-  const staticRoutes = ['', '/career', '/projects', '/contact', '/blog']
-  
-  const staticPages = staticRoutes.flatMap((route) => 
-    locales.map((locale) => ({
-      url: `${BASE_URL}/${locale}${route}`,
-      lastModified: new Date(),
-      changeFrequency: route === '/blog' ? 'weekly' as const : 'monthly' as const,
-      priority: route === '' ? 1 : route === '/blog' ? 0.9 : 0.8
-    }))
-  )
+  const lastModified = new Date()
 
-  // Add root URL redirect
-  const rootPage = {
-    url: BASE_URL,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 1
-  }
+  const staticRoutes: Array<{
+    path: string
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
+    priority: number
+  }> = [
+    { path: '/', changeFrequency: 'monthly', priority: 1 },
+    { path: '/projects', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/career', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/blog', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/contact', changeFrequency: 'yearly', priority: 0.6 }
+  ]
+
+  const staticPages = staticRoutes.flatMap(
+    ({ path, changeFrequency, priority }) =>
+      locales.map((locale) => ({
+        url: absoluteUrl(withLocale(path, locale)),
+        lastModified,
+        changeFrequency,
+        // Slightly favour the primary language of each page.
+        priority: locale === 'en' ? priority : priority - 0.1
+      }))
+  )
 
   const blogPages = BLOG_POSTS.flatMap((post) =>
     locales.map((locale) => ({
-      url: `${BASE_URL}/${locale}/blog/${post.slug}`,
+      url: absoluteUrl(withLocale(`/blog/${post.slug}`, locale)),
       lastModified: new Date(post.publishedAt),
       changeFrequency: 'monthly' as const,
-      priority: 0.7
+      priority: locale === 'en' ? 0.7 : 0.6
     }))
   )
 
-  return [rootPage, ...staticPages, ...blogPages]
+  return [...staticPages, ...blogPages]
 }

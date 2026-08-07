@@ -4,6 +4,7 @@ import { BlogList } from '@/components/blog'
 import { Section } from '@/components/ui/section'
 import { BLOG_POSTS } from '@/data'
 import type { Locale } from '@/i18n'
+import { pageMetadata } from '@/lib/seo'
 
 interface BlogPageProps {
   params: Promise<{ locale: Locale }>;
@@ -15,10 +16,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale });
 
-  return {
-    title: `${t("blog.title")} | S M SUJAN`,
-    description: t("blog.description"),
-  };
+  return pageMetadata({
+    path: "/blog",
+    locale,
+    title: t("seo.blog.title"),
+    description: t("seo.blog.description"),
+  });
 }
 
 export default async function BlogPage({ params }: BlogPageProps) {

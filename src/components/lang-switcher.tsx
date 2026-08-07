@@ -1,7 +1,7 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
+import { usePathname, useRouter } from '@/navigation'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -17,11 +17,14 @@ import { type Locale } from '@/i18n'
 export function LangSwitcher() {
   const locale = useLocale()
   const router = useRouter()
+  const pathname = usePathname()
   const t = useTranslations()
 
   function handleLocaleChange(newLocale: Locale): void {
+    // Remember the choice so later visits to an unprefixed URL land on the
+    // right language, then navigate to that locale's URL.
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`
-    router.refresh()
+    router.replace(pathname, { locale: newLocale })
   }
 
   return (

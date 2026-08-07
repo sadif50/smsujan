@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
 import { Hero } from "@/components/hero";
+import { pageMetadata } from "@/lib/seo";
+import type { Locale } from "@/i18n";
 
-export const metadata: Metadata = {
-  title: "S M SUJAN | Shopify App Developer & Full-Stack JavaScript Engineer",
-  description:
-    "S M SUJAN (SM SUJAN) - Shopify App Developer & Full-Stack JavaScript Engineer with 3+ years of production experience. Creator of SpeedCart (live on the Shopify App Store, 5★), plus COD checkout and upsell apps built with Remix.js, Next.js, React, Node.js, GraphQL, Prisma, and PostgreSQL. Available for hire. Based in Mymensingh, Bangladesh.",
-  keywords: [
+const KEYWORDS = [
     // Name variations
     "S M SUJAN",
     "SM SUJAN",
@@ -69,34 +68,27 @@ export const metadata: Metadata = {
     "Scalable Applications",
     "E-commerce Solutions",
     "Abandoned Cart Recovery Developer",
-  ],
-  openGraph: {
-    title: "S M SUJAN | Shopify App Developer & Full-Stack JavaScript Engineer",
-    description:
-      "S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer building COD, upsell, and cart-recovery apps with Remix, Next.js, React, and Node.js. Based in Bangladesh.",
-    type: "website",
-    siteName: "S M SUJAN - Portfolio",
-    locale: "en_US",
-    alternateLocale: "bn_BD",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "S M SUJAN | Shopify App Developer",
-    description:
-      "Shopify App Developer & Full-Stack JavaScript Engineer based in Bangladesh.",
-    creator: "@sadif50",
-  },
-  alternates: {
-    canonical: "https://smsujan.vercel.app",
-    languages: {
-      en: "https://smsujan.vercel.app/en",
-      bn: "https://smsujan.vercel.app/bn",
-    },
-  },
-  other: {
-    "google-site-verification": "6iL90yGWvfHlczFhkrW8H7rKSvuWsGDasWB_zY1WJr0",
-  },
-};
+];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  return pageMetadata({
+    path: "/",
+    locale,
+    title: t("seo.home.title"),
+    description: t("seo.home.description"),
+    keywords: KEYWORDS,
+    // The title already carries the full name, so skip the "| S M SUJAN"
+    // template here.
+    absoluteTitle: true,
+  });
+}
 
 export default function Home() {
   return (

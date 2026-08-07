@@ -1,10 +1,12 @@
 import { Link } from 'next-view-transitions'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { data, getNavItems } from '@/constants'
+import { withLocale } from '@/lib/seo'
 
 export function Footer() {
   const { avatar } = data
   const year = new Date().getFullYear()
+  const locale = useLocale()
   const t = useTranslations()
   const navItems = getNavItems(t)
 
@@ -32,7 +34,7 @@ export function Footer() {
               <Link
                 key={link.label}
                 aria-label={link.label}
-                href={link.url}
+                href={withLocale(link.url, locale)}
                 className='hover:underline hover:underline-offset-4'
               >
                 {link.title}

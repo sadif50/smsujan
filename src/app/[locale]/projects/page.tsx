@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
 import { Loader } from "@/components/ui/loader";
 import { Projects } from "@/components/projects";
+import { pageMetadata } from "@/lib/seo";
+import type { Locale } from "@/i18n";
 
-export const metadata: Metadata = {
-  title: "Projects & Portfolio | S M SUJAN - Shopify App Developer",
-  description:
-    "Portfolio of S M SUJAN showcasing Shopify apps (SpeedCart, COD checkout & upsell), a lead-collection platform, AI platforms (PodcastingBox), flipbook systems (Paperturn), and full-stack web applications built with Remix.js, Next.js, React, Node.js, GraphQL, and Prisma.",
-  keywords: [
+const KEYWORDS = [
     "S M SUJAN projects",
     "S M SUJAN portfolio",
     "SM SUJAN work",
@@ -27,14 +26,24 @@ export const metadata: Metadata = {
     "E-commerce projects",
     "Abandoned cart recovery app",
     "AI podcast platform",
-  ],
-  openGraph: {
-    title: "Projects & Portfolio | S M SUJAN",
-    description:
-      "Explore projects by S M SUJAN - Shopify apps, AI platforms, and full-stack web applications.",
-    type: "website",
-  },
-};
+];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  return pageMetadata({
+    path: "/projects",
+    locale,
+    title: t("seo.projects.title"),
+    description: t("seo.projects.description"),
+    keywords: KEYWORDS,
+  });
+}
 
 export default function ProjectsPage() {
   return (

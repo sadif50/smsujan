@@ -1,8 +1,9 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from 'next-view-transitions'
+import { withLocale } from '@/lib/seo'
 import { ModeToggle } from './mode-toggle'
 import { LangSwitcher } from './lang-switcher'
 import { Button } from './ui/button'
@@ -18,6 +19,7 @@ import clsx from 'clsx'
 
 export function Header() {
   const pathname = usePathname()
+  const locale = useLocale()
   const t = useTranslations()
   const navItems = getNavItems(t)
 
@@ -25,25 +27,28 @@ export function Header() {
     <header className='fixed top-0 z-10 flex items-center justify-center w-full mx-auto bg-white dark:bg-black border-b py-2'>
       <div className='flex items-center justify-between w-full md:max-w-3xl mx-4'>
         <nav className='flex justify-center items-center'>
-          {navItems.map((link) => (
-            <Button asChild variant='ghost' size={null} key={link.label}>
-              <Link
-                key={link.label}
-                aria-label={link.label}
-                href={link.url}
-                className={clsx(
-                  'relative block me-2 py-2 md:px-4 px-2 font-semibold',
-                  {
-                    'bg-neutral-100 dark:bg-neutral-800': pathname === link.url,
-                    'hover:bg-neutral-100 dark:hover:bg-neutral-800':
-                      pathname !== link.url
-                  }
-                )}
-              >
-                {link.title}
-              </Link>
-            </Button>
-          ))}
+          {navItems.map((link) => {
+            const href = withLocale(link.url, locale)
+            return (
+              <Button asChild variant='ghost' size={null} key={link.label}>
+                <Link
+                  key={link.label}
+                  aria-label={link.label}
+                  href={href}
+                  className={clsx(
+                    'relative block me-2 py-2 md:px-4 px-2 font-semibold',
+                    {
+                      'bg-neutral-100 dark:bg-neutral-800': pathname === href,
+                      'hover:bg-neutral-100 dark:hover:bg-neutral-800':
+                        pathname !== href
+                    }
+                  )}
+                >
+                  {link.title}
+                </Link>
+              </Button>
+            )
+          })}
         </nav>
 
         <DropdownMenu>

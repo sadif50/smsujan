@@ -1,25 +1,15 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/seo'
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://smsujan.vercel.app'
-
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/private/']
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/'
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/'
+        disallow: ['/api/']
       }
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl
+    sitemap: `${SITE_URL}/sitemap.xml`
   }
 }

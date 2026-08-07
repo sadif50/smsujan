@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import type { BlogPost } from '@/types'
+import { withLocale } from '@/lib/seo'
 import { formatDistanceToNow } from 'date-fns'
 
 interface BlogCardProps {
@@ -20,7 +21,10 @@ export function BlogCard({ post, locale }: BlogCardProps) {
   })
 
   return (
-    <Link href={`/${locale}/blog/${post.slug}`} className="block group">
+    <Link
+      href={withLocale(`/blog/${post.slug}`, locale)}
+      className="block group"
+    >
       <Card className="h-full hover:shadow-lg transition-shadow duration-300 group-hover:border-primary/50">
         <CardHeader className="space-y-3">
           <div className="flex items-center justify-between">

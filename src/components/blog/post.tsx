@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 import { BlogCard } from './card'
 import type { BlogPost } from '@/types'
+import { withLocale } from '@/lib/seo'
 
 interface BlogPostProps {
   post: BlogPost
@@ -94,7 +95,7 @@ export function BlogPostComponent({ post, locale, relatedPosts = [] }: BlogPostP
       {/* Back Button */}
       <div className="mb-8">
         <Button variant="ghost" asChild className="p-0 h-auto">
-          <Link href={`/${locale}/blog`} className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
+          <Link href={withLocale('/blog', locale)} className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
             {t('blog.back-to-blog')}
           </Link>

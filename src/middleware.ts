@@ -5,7 +5,9 @@ import { locales, defaultLocale } from '@/i18n'
 const nextIntlMiddleware = createMiddleware({
   locales,
   defaultLocale,
-  localePrefix: 'never'
+  // English stays on unprefixed URLs, Bengali lives under `/bn` so search
+  // engines can crawl and index each language at its own URL.
+  localePrefix: 'as-needed'
 })
 
 function middleware(req: NextRequest): NextResponse {

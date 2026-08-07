@@ -22,6 +22,28 @@
     },
     "settings": "Settings"
   },
+  "seo": {
+    "home": {
+      "title": "S M SUJAN | Shopify App Developer & Full-Stack JavaScript Engineer",
+      "description": "S M SUJAN (SM SUJAN) - Shopify App Developer & Full-Stack JavaScript Engineer with 3+ years of production experience. Creator of SpeedCart, live on the Shopify App Store with a 5★ rating, plus COD checkout and upsell apps built with Remix.js, Next.js, React, Node.js, GraphQL, Prisma, and PostgreSQL. Available for hire. Based in Mymensingh, Bangladesh."
+    },
+    "career": {
+      "title": "Career & Experience",
+      "description": "Professional experience of S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer with 3+ years building COD checkout, upsell, and abandoned-cart recovery apps. Work history at Normalize, OctiDev, DevSpike, and Freelance IT Lab."
+    },
+    "projects": {
+      "title": "Projects & Portfolio",
+      "description": "Projects by S M SUJAN: SpeedCart (live on the Shopify App Store, 5★), a Shopify COD checkout & upsell app, a lead-collection platform, PodcastingBox, Paperturn, and more — built with Remix.js, Next.js, React, Node.js, GraphQL, Prisma, and PostgreSQL."
+    },
+    "blog": {
+      "title": "Blog & Articles",
+      "description": "Articles by S M SUJAN on Shopify app development, full-stack JavaScript, backend architecture, and lessons from building production software."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch with S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer. Available for freelance projects, collaborations, and job opportunities."
+    }
+  },
   "hero": {
     "available": "Available",
     "about": {

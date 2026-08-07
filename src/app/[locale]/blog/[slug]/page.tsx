@@ -2,44 +2,43 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { BlogPostComponent } from '@/components/blog'
+import { ArticleStructuredData } from '@/components/structured-data'
 import { Section } from '@/components/ui/section'
 import { BLOG_POSTS } from '@/data'
 import type { Locale } from '@/i18n'
+import { articleMetadata } from '@/lib/seo'
 
 interface BlogPostPageProps {
   params: Promise<{ locale: Locale; slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
-    slug: post.slug,
-  }));
-}
+// NOTE: no `generateStaticParams` here on purpose. Prerendering this route
+// statically conflicts with next-intl's server APIs (they read `headers`),
+// which made every blog post return a 500. The rest of the app is
+// server-rendered on demand, so this route follows suit.
 
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
     return {
-      title: "Post Not Found | S M SUJAN",
+      title: "Post Not Found",
+      robots: { index: false, follow: true },
     };
   }
 
-  return {
-    title: `${post.title} | S M SUJAN`,
+  return articleMetadata({
+    path: `/blog/${post.slug}`,
+    locale,
+    title: post.title,
     description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
-      publishedTime: post.publishedAt,
-      authors: [post.author],
-      tags: post.tags,
-    },
-  };
+    publishedTime: post.publishedAt,
+    authors: [post.author],
+    tags: post.tags,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -72,6 +71,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <Section className="w-full max-w-4xl">
+      <ArticleStructuredData post={post} locale={locale} />
       <BlogPostComponent
         post={post}
         locale={locale}
