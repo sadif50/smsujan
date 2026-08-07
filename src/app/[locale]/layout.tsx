@@ -20,12 +20,11 @@ import '../styles/globals.css'
 
 const metadata: Metadata = {
   title: {
-    default:
-      "S M SUJAN | Full-Stack JavaScript Developer & Shopify App Specialist",
+    default: "S M SUJAN | Shopify App Developer & Full-Stack JavaScript Engineer",
     template: "%s | S M SUJAN",
   },
   description:
-    "S M SUJAN (SM SUJAN) - Full-Stack JavaScript Developer specializing in Shopify App Development, Next.js, Remix, React, Node.js. Senior Software Developer based in Mymensingh, Bangladesh.",
+    "S M SUJAN (SM SUJAN) - Shopify App Developer & Full-Stack JavaScript Engineer with 3+ years of production experience in COD checkout, upsell, and abandoned-cart recovery apps built with Remix, Next.js, React, and Node.js. Based in Mymensingh, Bangladesh.",
   metadataBase: new URL("https://smsujan.vercel.app"),
   creator: "S M SUJAN",
   publisher: "S M SUJAN",

@@ -23,7 +23,21 @@ import { PNPMIcon } from "@/components/icons/tags/pnpm";
 import { VercelIcon } from "@/components/icons/tags/vercel";
 import { BasehubIcon } from "@/components/icons/tags/basehub";
 import { GraphQLIcon } from "@/components/icons/tags/graphql";
-import { FileTextIcon, LinkIcon, MailIcon } from "lucide-react";
+import {
+  BotIcon,
+  CloudIcon,
+  CodeIcon,
+  DatabaseIcon,
+  FileTextIcon,
+  FlaskConicalIcon,
+  LayersIcon,
+  LeafIcon,
+  LinkIcon,
+  MailIcon,
+  MountainIcon,
+  ServerIcon,
+  ShoppingBagIcon,
+} from "lucide-react";
 import type { IconComponent } from "@/types";
 
 export const AVATAR = {
@@ -82,6 +96,17 @@ export const iconMap: Record<string, IconComponent> = {
   VercelIcon,
   BasehubIcon,
   GraphQLIcon,
+  // Generic glyphs for tools without a dedicated brand icon
+  ShopifyIcon: ShoppingBagIcon,
+  PrismaIcon: LayersIcon,
+  PostgreSQLIcon: DatabaseIcon,
+  MongoDBIcon: LeafIcon,
+  ExpressIcon: ServerIcon,
+  PuppeteerIcon: BotIcon,
+  JestIcon: FlaskConicalIcon,
+  NuxtIcon: MountainIcon,
+  NetlifyIcon: CloudIcon,
+  DefaultIcon: CodeIcon,
 };
 
 export const BLOG_POSTS = [

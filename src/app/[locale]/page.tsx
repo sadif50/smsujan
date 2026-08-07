@@ -3,9 +3,9 @@ import { Section } from "@/components/ui/section";
 import { Hero } from "@/components/hero";
 
 export const metadata: Metadata = {
-  title: "S M SUJAN | Full-Stack JavaScript Developer & Shopify App Specialist",
+  title: "S M SUJAN | Shopify App Developer & Full-Stack JavaScript Engineer",
   description:
-    "S M SUJAN (SM SUJAN) - Senior Full-Stack JavaScript Developer specializing in Shopify App Development, Next.js, Remix.js, React, Node.js, GraphQL, Prisma, and PostgreSQL. Expert in building scalable e-commerce solutions and backend systems. Available for hire. Based in Mymensingh, Bangladesh.",
+    "S M SUJAN (SM SUJAN) - Shopify App Developer & Full-Stack JavaScript Engineer with 3+ years of production experience. Creator of SpeedCart (live on the Shopify App Store, 5★), plus COD checkout and upsell apps built with Remix.js, Next.js, React, Node.js, GraphQL, Prisma, and PostgreSQL. Available for hire. Based in Mymensingh, Bangladesh.",
   keywords: [
     // Name variations
     "S M SUJAN",
@@ -14,18 +14,22 @@ export const metadata: Metadata = {
     "smsujan",
     "sadif50",
     // Job titles
+    "Shopify App Developer",
+    "Full-Stack JavaScript Engineer",
     "Full-Stack Developer",
-    "Full-Stack JavaScript Developer",
-    "Senior Software Developer",
-    "Frontend Developer",
+    "Software Developer",
     "Backend Developer",
     "Web Developer",
     // Shopify expertise
-    "Shopify App Developer",
     "Shopify Developer",
     "Shopify App Development",
     "Shopify Remix Developer",
     "Shopify Polaris",
+    "Shopify COD App",
+    "Shopify Upsell App",
+    "Shopify App Bridge",
+    "Shopify Billing API",
+    "SpeedCart",
     "E-commerce Developer",
     // Framework expertise
     "Next.js Developer",
@@ -52,7 +56,6 @@ export const metadata: Metadata = {
     "Node.js Developer Bangladesh",
     "JavaScript Developer Bangladesh",
     "Web Developer Mymensingh",
-    "Senior Developer Bangladesh",
     "Software Engineer Bangladesh",
     // Hiring intent
     "Hire Shopify Developer",
@@ -68,10 +71,9 @@ export const metadata: Metadata = {
     "Abandoned Cart Recovery Developer",
   ],
   openGraph: {
-    title:
-      "S M SUJAN | Full-Stack JavaScript Developer & Shopify App Specialist",
+    title: "S M SUJAN | Shopify App Developer & Full-Stack JavaScript Engineer",
     description:
-      "S M SUJAN - Senior Full-Stack JavaScript Developer specializing in Shopify apps, Next.js, Remix, React, and Node.js. Based in Bangladesh.",
+      "S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer building COD, upsell, and cart-recovery apps with Remix, Next.js, React, and Node.js. Based in Bangladesh.",
     type: "website",
     siteName: "S M SUJAN - Portfolio",
     locale: "en_US",
@@ -79,9 +81,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "S M SUJAN | Full-Stack JavaScript Developer",
+    title: "S M SUJAN | Shopify App Developer",
     description:
-      "Full-Stack JavaScript Developer & Shopify App Specialist based in Bangladesh.",
+      "Shopify App Developer & Full-Stack JavaScript Engineer based in Bangladesh.",
     creator: "@sadif50",
   },
   alternates: {

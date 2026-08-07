@@ -5,7 +5,7 @@ import { Contact } from "@/components/contact";
 export const metadata: Metadata = {
   title: "Contact | S M SUJAN",
   description:
-    "Get in touch with S M SUJAN - Full-Stack JavaScript Developer & Shopify App Specialist. Available for freelance projects, collaborations, and job opportunities.",
+    "Get in touch with S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer. Available for freelance projects, collaborations, and job opportunities.",
 };
 
 export default function ContactPage() {

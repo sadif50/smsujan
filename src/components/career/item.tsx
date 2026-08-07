@@ -9,13 +9,15 @@ export function CareerItem({ link, company, jobs, badges }: CareerProps) {
   return (
     <>
       <div className='absolute size-3 dark:bg-neutral-600 bg-neutral-400 rounded-full mt-[8.5px] -start-[6.5px] border border-white dark:border-black' />
-      <div className='flex gap-x-2 mb-4 items-center'>
+      <div className='flex flex-wrap gap-2 mb-4 items-center'>
         <h3 className='text-xl font-bold text-neutral-900 dark:text-neutral-100'>
           {company}
         </h3>
-        <Badge variant='secondary' className='shadow rounded-md'>
-          {badges}
-        </Badge>
+        {badges.map((badge) => (
+          <Badge key={badge} variant='secondary' className='shadow rounded-md'>
+            {badge}
+          </Badge>
+        ))}
       </div>
 
       {jobs.map((job, index) => (

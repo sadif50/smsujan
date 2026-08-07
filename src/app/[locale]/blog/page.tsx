@@ -37,7 +37,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         </div>
 
         {/* Blog Posts */}
-        <BlogList posts={BLOG_POSTS} locale={params.locale} />
+        <BlogList posts={BLOG_POSTS} locale={locale} />
       </div>
     </Section>
   );

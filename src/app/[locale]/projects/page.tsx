@@ -5,14 +5,16 @@ import { Loader } from "@/components/ui/loader";
 import { Projects } from "@/components/projects";
 
 export const metadata: Metadata = {
-  title: "Projects & Portfolio | S M SUJAN - Full-Stack Developer",
+  title: "Projects & Portfolio | S M SUJAN - Shopify App Developer",
   description:
-    "Portfolio of S M SUJAN showcasing Shopify apps (SpeedCart), AI platforms (PodcastingBox), flipbook systems (Paperturn), and full-stack web applications built with Next.js, Remix.js, React, Node.js, GraphQL, and Prisma.",
+    "Portfolio of S M SUJAN showcasing Shopify apps (SpeedCart, COD checkout & upsell), a lead-collection platform, AI platforms (PodcastingBox), flipbook systems (Paperturn), and full-stack web applications built with Remix.js, Next.js, React, Node.js, GraphQL, and Prisma.",
   keywords: [
     "S M SUJAN projects",
     "S M SUJAN portfolio",
     "SM SUJAN work",
     "SpeedCart Shopify app",
+    "Shopify COD checkout app",
+    "Shopify upsell app",
     "PodcastingBox",
     "Paperturn developer",
     "Shopify app portfolio",
