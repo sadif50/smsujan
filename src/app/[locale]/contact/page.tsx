@@ -29,10 +29,8 @@ export async function generateMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="flex flex-col flex-1">
-      <Section id="contact" className="pb-24">
+    <Section id="contact">
         <Contact />
-      </Section>
-    </div>
+    </Section>
   );
 }

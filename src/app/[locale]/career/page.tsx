@@ -42,10 +42,8 @@ export async function generateMetadata({
 
 export default function CareerPage() {
   return (
-    <div className="flex flex-col flex-1">
-      <Section id="career" className="pb-24">
+    <Section id="career">
         <Career />
-      </Section>
-    </div>
+    </Section>
   );
 }

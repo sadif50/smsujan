@@ -2,131 +2,618 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===========================================================================
+   TELETEXT SERVICE — token system
+   ---------------------------------------------------------------------------
+   Colour is semantic here, never decorative. The broadcast eight each carry
+   exactly one job, and that job is identical in both themes:
+
+     yellow   headlines, the primary action
+     cyan     live data, figures, metadata, links
+     white    body text
+     red      alerts, REVEAL, errors, required
+     green    status (available, present, shipped)
+     magenta  feature / editor's pick
+     blue     the navigation field (never text — 2.4:1 on black)
+     black    ground
+
+   Dark is the broadcast scene: pure saturated values on pure black.
+   Light is the studio page-proof: the same roles printed on paper, with the
+   text-bearing hues darkened to their AA-passing print equivalents while any
+   hue used as a *field* keeps its pure value and takes black text.
+   =========================================================================== */
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    /* --- the broadcast eight, raw ------------------------------------- */
+    --tt-pure-white: 0 0% 100%;
+    --tt-pure-yellow: 60 100% 50%;
+    --tt-pure-cyan: 180 100% 50%;
+    --tt-pure-green: 120 100% 50%;
+    --tt-pure-magenta: 300 100% 50%;
+    --tt-pure-red: 0 100% 50%;
+    --tt-pure-blue: 240 100% 50%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    /* --- light: the studio page-proof --------------------------------- */
+    --tt-ground: 40 20% 97%;
+    --tt-panel: 0 0% 100%;
+    --tt-body: 0 0% 4%;
+    /* The page headline no longer draws on this token — it is a yellow field
+       in this theme — so it is set purely for the yellow role as *type*: keys,
+       prose emphasis, prose headings. Those run at 14px bold, which is not
+       large text, so it has to clear 4.5:1 on paper rather than 3:1. */
+    --tt-headline: 46 100% 25%;
+    --tt-data: 190 100% 26%;
+    --tt-status: 125 78% 27%;
+    --tt-feature: 302 100% 32%;
+    --tt-alert: 0 100% 38%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
+    /* fields keep their pure hue and take black text */
+    --tt-field-yellow: 52 100% 50%;
+    --tt-field-cyan: 187 100% 62%;
+    --tt-field-red: 0 100% 44%;
+    --tt-field-green: 125 72% 38%;
+    --tt-field-magenta: 302 100% 40%;
+    --tt-on-field: 0 0% 4%;
+    --tt-on-field-invert: 0 0% 100%;
 
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
+    --tt-nav-field: 236 88% 32%;
+    --tt-nav-fg: 0 0% 100%;
 
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
+    --tt-rule: 0 0% 0%;
+    --tt-rule-alpha: 0.32;
+    --tt-rule-strong-alpha: 0.62;
+    --tt-dim: 0 0% 34%;
+    --tt-scanline: 0 0% 0%;
+    --tt-scanline-alpha: 0.028;
+    --tt-glow-alpha: 0;
 
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
+    /* --- shadcn primitives, remapped onto the world ------------------- */
+    --background: var(--tt-ground);
+    --foreground: var(--tt-body);
+    --card: var(--tt-panel);
+    --card-foreground: var(--tt-body);
+    --popover: var(--tt-panel);
+    --popover-foreground: var(--tt-body);
+    --primary: var(--tt-field-yellow);
+    --primary-foreground: var(--tt-on-field);
+    --secondary: 40 14% 92%;
+    --secondary-foreground: var(--tt-body);
+    --muted: 40 14% 92%;
+    --muted-foreground: var(--tt-dim);
+    --accent: var(--tt-field-cyan);
+    --accent-foreground: var(--tt-on-field);
+    --destructive: var(--tt-alert);
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 76%;
+    --input: 0 0% 62%;
+    --ring: var(--tt-data);
 
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+    /* teletext has no rounded corners. none. */
+    --radius: 0px;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-
-    --radius: 0.5rem;
+    /* --- the cell lattice --------------------------------------------- */
+    --tt-cell: 0.5rem;
+    --tt-rule-w: 1px;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
+    --tt-ground: 0 0% 0%;
+    --tt-panel: 0 0% 0%;
+    --tt-body: 0 0% 100%;
+    --tt-headline: var(--tt-pure-yellow);
+    --tt-data: var(--tt-pure-cyan);
+    --tt-status: var(--tt-pure-green);
+    --tt-feature: var(--tt-pure-magenta);
+    --tt-alert: var(--tt-pure-red);
 
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --tt-field-yellow: var(--tt-pure-yellow);
+    --tt-field-cyan: var(--tt-pure-cyan);
+    --tt-field-red: var(--tt-pure-red);
+    --tt-field-green: var(--tt-pure-green);
+    --tt-field-magenta: var(--tt-pure-magenta);
+    --tt-on-field: 0 0% 0%;
+    --tt-on-field-invert: 0 0% 100%;
 
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --tt-nav-field: 240 100% 34%;
+    --tt-nav-fg: 0 0% 100%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
+    --tt-rule: 180 100% 50%;
+    --tt-rule-alpha: 0.42;
+    --tt-rule-strong-alpha: 0.85;
+    --tt-dim: 0 0% 62%;
+    --tt-scanline: 0 0% 100%;
+    --tt-scanline-alpha: 0.05;
+    --tt-glow-alpha: 0.34;
 
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
+    --background: var(--tt-ground);
+    --foreground: var(--tt-body);
+    --card: var(--tt-panel);
+    --card-foreground: var(--tt-body);
+    --popover: 0 0% 6%;
+    --popover-foreground: var(--tt-body);
+    --primary: var(--tt-field-yellow);
+    --primary-foreground: var(--tt-on-field);
+    --secondary: 0 0% 12%;
+    --secondary-foreground: var(--tt-body);
+    --muted: 0 0% 12%;
+    --muted-foreground: var(--tt-dim);
+    --accent: var(--tt-field-cyan);
+    --accent-foreground: var(--tt-on-field);
+    --destructive: var(--tt-alert);
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 100% 50%;
+    --input: 180 60% 40%;
+    --ring: var(--tt-pure-yellow);
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+    /* the world has no soft corners anywhere */
+    border-radius: 0 !important;
   }
+
+  html {
+    background-color: hsl(var(--tt-ground));
+    /* the cell lattice reads through everything, faintly */
+    -webkit-tap-highlight-color: hsl(var(--tt-field-yellow) / 0.35);
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "liga" 0, "clig" 0;
+  }
+
+  /* The CRT scanline. Static and cheap. The broadcast theme carries it at 5%
+     white; the page-proof keeps a 2.8% black trace of the same lattice, so
+     both renditions read as the same surface rather than one clean and one
+     textured. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      hsl(var(--tt-scanline) / var(--tt-scanline-alpha)) 0px,
+      hsl(var(--tt-scanline) / var(--tt-scanline-alpha)) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  ::selection {
+    background: hsl(var(--tt-field-yellow));
+    color: hsl(var(--tt-on-field));
+  }
+
+  /* Focus is a broadcast state: the yellow key ring, never a browser default. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--tt-field-yellow));
+    outline-offset: 2px;
+  }
+
+  /* Bengali sets proportionally inside the row. The lattice still rules the
+     row height, the rules, the fields and the block graphics — which is how
+     broadcast teletext carried national character sets in the first place. */
+  :lang(bn) {
+    font-family: var(--font-bangla), var(--font-mono-ui), monospace;
+    word-spacing: normal;
+  }
+
+  /* Bengali is a connected script: the tracking that gives the Latin labels
+     their broadcast character pulls Bengali conjuncts apart, so it is
+     overridden here rather than at every call site. */
+  :lang(bn),
+  :lang(bn) * {
+    letter-spacing: 0 !important;
+  }
+
+  :lang(bn) .tt-display {
+    font-family: var(--font-bangla), var(--font-display), monospace;
+    line-height: 1.2;
+  }
+
+  /* The wordmark is a Latin proper noun and keeps the cell-built face in
+     every locale — it is the service's identity, not translated copy. */
+  .tt-display-latin,
+  :lang(bn) .tt-display-latin {
+    font-family: var(--font-display), var(--font-mono-ui), monospace;
+    line-height: 0.92;
   }
 }
 
+/* ===========================================================================
+   Primitives
+   =========================================================================== */
+
+@layer components {
+  /* --- the page frame ------------------------------------------------- */
+  .tt-shell {
+    max-width: 92rem;
+    margin-inline: auto;
+    padding-inline: clamp(0.75rem, 3vw, 2rem);
+  }
+
+  /* --- rules ---------------------------------------------------------- */
+  .tt-rule {
+    border-color: hsl(var(--tt-rule) / var(--tt-rule-alpha));
+  }
+
+  .tt-rule-strong {
+    border-color: hsl(var(--tt-rule) / var(--tt-rule-strong-alpha));
+  }
+
+  /* --- a bounded region, as every region on the board is --------------- */
+  .tt-panel {
+    border: var(--tt-rule-w) solid hsl(var(--tt-rule) / var(--tt-rule-alpha));
+    background: hsl(var(--tt-panel));
+  }
+
+  /* --- the field header bar that titles a panel ----------------------- */
+  /* Teletext promotes a section header to a double-height row. The bar is
+     that row: the title sits a step above body size and the page address
+     rides at the right in the cell-built display face, so every region gets
+     a display moment rather than only the page's own h1. */
+  .tt-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2rem;
+    padding: 0.3125rem 0.625rem;
+    font-family: var(--font-mono-ui), monospace;
+    font-weight: 700;
+    /* Narrow screens keep the smaller step: the taller bar must not buy its
+       height by truncating more of the title than it showed before. */
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    color: hsl(var(--tt-on-field));
+  }
+
+  @media (min-width: 640px) {
+    .tt-bar {
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* The address in a bar inherits the field's own foreground, never the
+     display token, which is tuned for type on the ground. */
+  .tt-bar .tt-display {
+    color: inherit;
+  }
+
+  .tt-bar-yellow {
+    background: hsl(var(--tt-field-yellow));
+  }
+  .tt-bar-cyan {
+    background: hsl(var(--tt-field-cyan));
+  }
+  .tt-bar-magenta {
+    background: hsl(var(--tt-field-magenta));
+    color: hsl(var(--tt-on-field-invert));
+  }
+  .tt-bar-green {
+    background: hsl(var(--tt-field-green));
+    color: hsl(var(--tt-on-field-invert));
+  }
+
+  /* --- the cell matrix, as a material --------------------------------- */
+  .tt-matrix {
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        hsl(var(--tt-rule) / 0.14) 0 1px,
+        transparent 1px var(--tt-cell)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        hsl(var(--tt-rule) / 0.14) 0 1px,
+        transparent 1px var(--tt-cell)
+      );
+  }
+
+  /* --- display type: double-height, the way the header row works ------- */
+  /* ELGR at its maximum fills each cell; ELSH 0 keeps the cell square. The
+     tracking is positive so the gap between cells stays open — that gap is
+     what reads as "assembled from cells" across a room. */
+  .tt-display {
+    font-family: var(--font-display), var(--font-mono-ui), monospace;
+    font-variation-settings: "ELSH" 0, "ELGR" 2;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /*
+   * The page headline.
+   *
+   * Pure yellow is 19:1 on the broadcast ground and under 2:1 on paper, and
+   * darkening it far enough to pass on paper turns it olive — which is the
+   * loudest element on the page losing its identity. So the page-proof theme
+   * uses the board's other yellow treatment instead: black type on a solid
+   * yellow field, exactly as its TOP STORY and EXTRA panels are set. Same
+   * colour role, same reading, 19:1 in both themes.
+   */
+  .tt-page-title {
+    color: hsl(var(--tt-headline));
+  }
+
+  html:not(.dark) .tt-page-title {
+    display: inline;
+    background: hsl(var(--tt-field-yellow));
+    color: hsl(var(--tt-on-field));
+    padding: 0.04em 0.18em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    text-shadow: none;
+  }
+
+  .dark .tt-display-glow {
+    text-shadow:
+      0 0 0.09em hsl(var(--tt-headline) / var(--tt-glow-alpha)),
+      0 0 0.3em hsl(var(--tt-headline) / calc(var(--tt-glow-alpha) * 0.5));
+  }
+
+  /* Anek Bangla's strokes are far heavier than a hairline Latin cell face, so
+     the same glow alpha blooms into a smear. Bengali gets none. */
+  :lang(bn) .tt-display-glow {
+    text-shadow: none;
+  }
+
+  /* --- a key: the atom every control in this world is built from ------- */
+  .tt-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    border: var(--tt-rule-w) solid currentColor;
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono-ui), monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition:
+      background-color 120ms steps(2, end),
+      color 120ms steps(2, end);
+  }
+
+  /* pressed / active inverts to a solid field — the board's own rule */
+  .tt-key[data-active="true"],
+  .tt-key:hover,
+  .tt-key:focus-visible {
+    background: currentColor;
+  }
+
+  /* The fill is a *text* colour, so the label flips to the ground rather than
+     to black — in the page-proof theme black-on-dark-teal would fail AA. */
+  .tt-key[data-active="true"] > *,
+  .tt-key:hover > *,
+  .tt-key:focus-visible > * {
+    color: hsl(var(--tt-ground));
+  }
+
+  /* --- data rows: these hold the 40-cell discipline -------------------- */
+  .tt-row {
+    font-family: var(--font-mono-ui), monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+
+  .tt-pageno {
+    font-family: var(--font-mono-ui), monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  /* --- long-form prose: the one place the lattice relaxes -------------- */
+  .prose {
+    font-family: var(--font-prose), var(--font-mono-ui), monospace;
+    color: hsl(var(--tt-body));
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    max-width: 68ch;
+  }
+
+  .prose > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3 {
+    font-family: var(--font-mono-ui), monospace;
+    color: hsl(var(--tt-headline));
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 2.4em;
+    margin-bottom: 0.85em;
+  }
+
+  .prose h1 {
+    font-size: 1.375rem;
+  }
+  .prose h2 {
+    font-size: 1.125rem;
+  }
+  .prose h3 {
+    font-size: 1rem;
+    color: hsl(var(--tt-data));
+  }
+
+  .prose h1:first-child,
+  .prose h2:first-child,
+  .prose h3:first-child {
+    margin-top: 0;
+  }
+
+  .prose strong {
+    color: hsl(var(--tt-headline));
+    font-weight: 700;
+  }
+
+  .prose a {
+    color: hsl(var(--tt-data));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .prose a:hover {
+    background: hsl(var(--tt-data));
+    color: hsl(var(--tt-on-field));
+    text-decoration: none;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 2ch;
+    list-style: none;
+  }
+
+  .prose li {
+    position: relative;
+    margin-top: 0.4em;
+    padding-left: 2ch;
+  }
+
+  .prose ul > li::before {
+    content: "\25A0";
+    position: absolute;
+    left: 0;
+    color: hsl(var(--tt-data));
+    font-size: 0.7em;
+    top: 0.32em;
+  }
+
+  .prose ol {
+    counter-reset: tt-ol;
+  }
+
+  .prose ol > li {
+    counter-increment: tt-ol;
+  }
+
+  .prose ol > li::before {
+    content: counter(tt-ol);
+    position: absolute;
+    left: 0;
+    color: hsl(var(--tt-data));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prose code {
+    font-family: var(--font-prose), monospace;
+    font-size: 0.875em;
+    color: hsl(var(--tt-status));
+    background: hsl(var(--tt-status) / 0.12);
+    padding: 0.1em 0.4ch;
+  }
+
+  .prose pre {
+    overflow-x: auto;
+    border: var(--tt-rule-w) solid hsl(var(--tt-rule) / var(--tt-rule-alpha));
+    background: hsl(var(--tt-status) / 0.07);
+    padding: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
+
+  .prose pre code {
+    background: none;
+    padding: 0;
+    color: hsl(var(--tt-status));
+  }
+
+  .prose blockquote {
+    border-left: 1px solid hsl(var(--tt-feature));
+    padding-left: 2ch;
+    color: hsl(var(--tt-feature));
+    font-style: normal;
+  }
+
+  .prose hr {
+    border: 0;
+    border-top: var(--tt-rule-w) solid
+      hsl(var(--tt-rule) / var(--tt-rule-alpha));
+  }
+}
+
+@layer utilities {
+  .tt-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* honest line clamps — the originals were missing display/orient */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* The 404's own page-search behaviour hides the standard footer. */
 .not-found ~ .footer {
   display: none;
 }
 
-/* Blog post styling */
-.prose pre {
-  @apply overflow-x-auto;
+/* ===========================================================================
+   Motion — one authored moment: the receiver tuning in.
+   =========================================================================== */
+
+@keyframes tt-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
-.prose code {
-  @apply text-sm font-mono;
+.tt-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 0.6ch;
+  height: 1em;
+  margin-left: 0.15ch;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: tt-cursor 1.06s steps(1, end) infinite;
 }
 
-.prose h1, .prose h2, .prose h3 {
-  @apply mt-8 mb-4;
-}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 
-.prose h1:first-child, .prose h2:first-child, .prose h3:first-child {
-  @apply mt-0;
-}
-
-.prose p {
-  @apply mb-4 leading-relaxed;
-}
-
-.prose ul, .prose ol {
-  @apply my-4 pl-6;
-}
-
-.prose li {
-  @apply mb-2;
-}
-
-.prose a {
-  @apply text-primary hover:underline;
-}
-
-.prose blockquote {
-  @apply border-l-4 border-muted pl-4 italic;
-}
-
-/* Blog card line clamp utilities */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  .tt-cursor::after {
+    opacity: 1;
+  }
 }

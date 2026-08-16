@@ -29,6 +29,7 @@ const KEYWORDS = [
     "Shopify App Bridge",
     "Shopify Billing API",
     "SpeedCart",
+    "BetterCOD",
     "E-commerce Developer",
     // Framework expertise
     "Next.js Developer",
@@ -92,10 +93,8 @@ export async function generateMetadata({
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1">
-      <Section id="about" className="pb-24">
-        <Hero />
-      </Section>
-    </div>
+    <Section id="about">
+      <Hero />
+    </Section>
   );
 }

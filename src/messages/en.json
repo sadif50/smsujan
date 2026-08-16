@@ -20,7 +20,9 @@
       "title": "Blog",
       "label": "blog"
     },
-    "settings": "Settings"
+    "settings": "Settings",
+    "home": "Front page, 100",
+    "nav": "Service pages"
   },
   "seo": {
     "home": {
@@ -45,11 +47,28 @@
     }
   },
   "hero": {
-    "available": "Available",
+    "available": "Available for work",
     "about": {
       "title": "Shopify App Developer | Full-Stack JavaScript Engineer | Building COD, upsell & cart-recovery apps for merchants. Based in Mymensingh, Bangladesh 🇧🇩",
       "description": "I’m a Shopify App Developer with 3+ years of production experience, currently building COD checkout and upsell apps in a full-time remote role with an async international team. I shipped SpeedCart — an abandoned-cart recovery app live on the Shopify App Store with a 5★ rating — plus a COD checkout and upsell suite, a returns-management system, and a lead-capture platform.\n\nMy work sits deep in the Shopify ecosystem: Admin GraphQL API, app extensions, Polaris, App Bridge, the Billing API, and queue-backed webhook processing with idempotency guarantees. On the product side, I’ve built upsell flows, template systems, form builders, and merchant onboarding from Figma handoff to production.\n\nBeyond Shopify, I build full-stack JavaScript products with Next.js, Remix, React, Node.js, and Express — including AI-integrated apps using LLM and text-to-speech APIs, and serverless data pipelines. I take features end to end: schema design, APIs, background jobs, and the UI on top.\n\nI also mentor junior engineers and interns through code review and pair programming, and I’ve conducted 20+ technical interviews.\n\nTechnologies I work with: JavaScript (ES6+), TypeScript, React.js, Next.js, Remix.js, Vue.js, Nuxt.js, Node.js, Express.js, GraphQL, Prisma, Sequelize, PostgreSQL, MongoDB, MySQL, Firebase, Tailwind CSS, Shopify Polaris, Ant Design, Puppeteer, AWS S3/Lambda, Jest, React Testing Library.\n\nWhat I bring: ✔ Strong ownership & independent execution ✔ Team player with mentoring experience ✔ Fast learner with a backend-first mindset ✔ Passionate about clean, scalable, maintainable code."
-    }
+    },
+    "location": "Mymensingh, Bangladesh",
+    "headline": "Shopify apps. Shipped.",
+    "standfirst": "Full-stack JavaScript engineer with three years in production. SpeedCart — my abandoned-cart recovery app — is live on the Shopify App Store at five stars. COD checkout, upsell, returns and cart recovery, taken from schema design to the UI on top.",
+    "stack-title": "Stack",
+    "stack": "TypeScript, React, Next.js, Remix, Node.js, Express, GraphQL, Prisma, PostgreSQL, MongoDB, Shopify Polaris, App Bridge, Tailwind CSS, Jest",
+    "reach": "Elsewhere",
+    "rating-note": "SpeedCart is live on the Shopify App Store with a 5★ rating from merchant reviews.",
+    "cta": {
+      "cv": "Open the CV",
+      "projects": "See the work"
+    },
+    "cv": {
+      "title": "The full CV",
+      "description": "Roles, dates, the stack behind each product, and what actually shipped. Opens in Google Drive.",
+      "action": "Open CV"
+    },
+    "mosaic-note": "Built for Shopify merchants — checkout, upsell and cart recovery."
   },
   "career": {
     "title": "Career & Works",
@@ -58,7 +77,10 @@
       {
         "company": "Normalize",
         "link": "https://usenormalize.com",
-        "badges": ["Remote", "Full-time"],
+        "badges": [
+          "Remote",
+          "Full-time"
+        ],
         "jobs": [
           {
             "title": "Software Developer",
@@ -77,7 +99,10 @@
       {
         "company": "OctiDev",
         "link": "https://octidev.com",
-        "badges": ["On-site", "Full-time"],
+        "badges": [
+          "On-site",
+          "Full-time"
+        ],
         "jobs": [
           {
             "title": "Software Engineer",
@@ -96,7 +121,10 @@
       {
         "company": "DevSpike",
         "link": "https://devspike.com",
-        "badges": ["On-site", "Full-time"],
+        "badges": [
+          "On-site",
+          "Full-time"
+        ],
         "jobs": [
           {
             "title": "Software Engineer",
@@ -124,7 +152,10 @@
       {
         "company": "Freelance IT Lab",
         "link": "https://freelanceitlab.com",
-        "badges": ["On-site", "Full-time"],
+        "badges": [
+          "On-site",
+          "Full-time"
+        ],
         "jobs": [
           {
             "title": "Web Designer",
@@ -139,15 +170,15 @@
           }
         ]
       }
-    ]
+    ],
+    "standfirst": "Where I have worked, what I built there, and when."
   },
-
   "blog": {
     "title": "Blog & Articles",
     "description": "Thoughts, tutorials, and insights about web development, technology, and software engineering.",
     "not-found": "No blog posts found",
     "read-more": "Read more",
-    "back-to-blog": "← Back to Blog",
+    "back-to-blog": "Back to blog",
     "published": "Published",
     "min-read": "min read",
     "by": "by",
@@ -160,9 +191,12 @@
     "no-results": "No posts found matching your criteria.",
     "one-result": "Found 1 post",
     "multiple-results": "Found {count} posts",
-    "related-posts": "Related Posts"
+    "related-posts": "Related Posts",
+    "article": "Article",
+    "contents": "Contents",
+    "search-label": "Find",
+    "reading-time": "Reading time"
   },
-
   "projects": {
     "title": "Projects & Crafts",
     "not-found": "No projects found",
@@ -172,14 +206,38 @@
       {
         "title": "SpeedCart – Shopify Abandoned Cart Recovery App (Live, 5★)",
         "tags": [
-          { "name": "Remix.js", "icon": "ReactIcon" },
-          { "name": "Node.js", "icon": "NodeJSIcon" },
-          { "name": "GraphQL", "icon": "GraphQLIcon" },
-          { "name": "Prisma", "icon": "PrismaIcon" },
-          { "name": "PostgreSQL", "icon": "PostgreSQLIcon" },
-          { "name": "Shopify App Extensions", "icon": "ShopifyIcon" },
-          { "name": "Shopify Billing API", "icon": "ShopifyIcon" },
-          { "name": "Shopify Polaris", "icon": "ShopifyIcon" }
+          {
+            "name": "Remix.js",
+            "icon": "ReactIcon"
+          },
+          {
+            "name": "Node.js",
+            "icon": "NodeJSIcon"
+          },
+          {
+            "name": "GraphQL",
+            "icon": "GraphQLIcon"
+          },
+          {
+            "name": "Prisma",
+            "icon": "PrismaIcon"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "PostgreSQLIcon"
+          },
+          {
+            "name": "Shopify App Extensions",
+            "icon": "ShopifyIcon"
+          },
+          {
+            "name": "Shopify Billing API",
+            "icon": "ShopifyIcon"
+          },
+          {
+            "name": "Shopify Polaris",
+            "icon": "ShopifyIcon"
+          }
         ],
         "description": "A full-stack Remix app on PostgreSQL, live on the Shopify App Store with a 5★ merchant rating. I led the abandoned-cart recovery system end to end — Shopify Admin GraphQL API, subscription billing with a free trial, queue-based webhook processing, and cart sections plus app extensions tuned for conversions.",
         "link": {
@@ -187,27 +245,65 @@
         }
       },
       {
-        "title": "Shopify COD Checkout & Upsell App",
+        "title": "BetterCOD – Shopify COD Checkout & Upsell App",
         "tags": [
-          { "name": "Remix.js", "icon": "ReactIcon" },
-          { "name": "React", "icon": "ReactIcon" },
-          { "name": "Node.js", "icon": "NodeJSIcon" },
-          { "name": "GraphQL", "icon": "GraphQLIcon" },
-          { "name": "PostgreSQL", "icon": "PostgreSQLIcon" },
-          { "name": "Shopify Polaris", "icon": "ShopifyIcon" },
-          { "name": "Shopify App Extensions", "icon": "ShopifyIcon" }
+          {
+            "name": "Remix.js",
+            "icon": "ReactIcon"
+          },
+          {
+            "name": "React",
+            "icon": "ReactIcon"
+          },
+          {
+            "name": "Node.js",
+            "icon": "NodeJSIcon"
+          },
+          {
+            "name": "GraphQL",
+            "icon": "GraphQLIcon"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "PostgreSQLIcon"
+          },
+          {
+            "name": "Shopify Polaris",
+            "icon": "ShopifyIcon"
+          },
+          {
+            "name": "Shopify App Extensions",
+            "icon": "ShopifyIcon"
+          }
         ],
         "description": "A cash-on-delivery checkout app for Shopify merchants with a complete upsell suite — one-tick upsell, quantity offers, popup upsell, and discount-code apply — plus a template system and form builder for merchant customization, and a two-step onboarding flow built in React and Polaris.",
-        "link": {}
+        "link": {
+          "preview": "https://bettercod.io/"
+        }
       },
       {
         "title": "Lead Collection Platform",
         "tags": [
-          { "name": "Next.js", "icon": "NextJSIcon" },
-          { "name": "Express.js", "icon": "ExpressIcon" },
-          { "name": "Node.js", "icon": "NodeJSIcon" },
-          { "name": "Puppeteer", "icon": "PuppeteerIcon" },
-          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" }
+          {
+            "name": "Next.js",
+            "icon": "NextJSIcon"
+          },
+          {
+            "name": "Express.js",
+            "icon": "ExpressIcon"
+          },
+          {
+            "name": "Node.js",
+            "icon": "NodeJSIcon"
+          },
+          {
+            "name": "Puppeteer",
+            "icon": "PuppeteerIcon"
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "TailwindCSSIcon"
+          }
         ],
         "description": "A lead-capture platform shipped end to end with Next.js and Express, using Puppeteer for automated data collection. I built both the backend architecture and the dashboard UI.",
         "link": {}
@@ -215,11 +311,26 @@
       {
         "title": "Paperturn - Interactive Flipbook Platform",
         "tags": [
-          { "name": "React", "icon": "ReactIcon" },
-          { "name": "Redux", "icon": "ReduxIcon" },
-          { "name": "TypeScript", "icon": "TypeScriptIcon" },
-          { "name": "JavaScript", "icon": "JavaScriptIcon" },
-          { "name": "Jest", "icon": "JestIcon" }
+          {
+            "name": "React",
+            "icon": "ReactIcon"
+          },
+          {
+            "name": "Redux",
+            "icon": "ReduxIcon"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "TypeScriptIcon"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "JavaScriptIcon"
+          },
+          {
+            "name": "Jest",
+            "icon": "JestIcon"
+          }
         ],
         "description": "A commercial digital publishing platform with a global user base that converts PDFs into interactive flipbooks with multimedia support. I contributed production features and maintained Jest / React Testing Library coverage on critical UI components.",
         "link": {
@@ -229,11 +340,26 @@
       {
         "title": "PodcastingBox - AI Podcast Platform",
         "tags": [
-          { "name": "Next.js", "icon": "NextJSIcon" },
-          { "name": "Tailwind CSS", "icon": "TailwindCSSIcon" },
-          { "name": "Shadcn/ui", "icon": "ShadcnIcon" },
-          { "name": "Node.js", "icon": "NodeJSIcon" },
-          { "name": "LLM & TTS APIs", "icon": "OpenAIIcon" }
+          {
+            "name": "Next.js",
+            "icon": "NextJSIcon"
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "TailwindCSSIcon"
+          },
+          {
+            "name": "Shadcn/ui",
+            "icon": "ShadcnIcon"
+          },
+          {
+            "name": "Node.js",
+            "icon": "NodeJSIcon"
+          },
+          {
+            "name": "LLM & TTS APIs",
+            "icon": "OpenAIIcon"
+          }
         ],
         "description": "An AI-powered podcast creation platform with script generation, voice cloning, and multi-voice narration. I built the full frontend, including a custom audio player, and integrated the LLM and text-to-speech APIs.",
         "link": {
@@ -243,17 +369,34 @@
       {
         "title": "Latest News - News Aggregation Platform",
         "tags": [
-          { "name": "Nuxt.js", "icon": "NuxtIcon" },
-          { "name": "Netlify Functions", "icon": "NetlifyIcon" },
-          { "name": "MongoDB", "icon": "MongoDBIcon" },
-          { "name": "Node.js", "icon": "NodeJSIcon" }
+          {
+            "name": "Nuxt.js",
+            "icon": "NuxtIcon"
+          },
+          {
+            "name": "Netlify Functions",
+            "icon": "NetlifyIcon"
+          },
+          {
+            "name": "MongoDB",
+            "icon": "MongoDBIcon"
+          },
+          {
+            "name": "Node.js",
+            "icon": "NodeJSIcon"
+          }
         ],
         "description": "Serverless aggregation of 50+ Bangladeshi and international news sources. Netlify scheduled functions fetch, process, and store RSS feed data in MongoDB, with a Nuxt.js frontend on top.",
         "link": {
           "preview": "https://news-of-world.netlify.app/"
         }
       }
-    ]
+    ],
+    "standfirst": "Shipped products and the smaller things I built to learn with. Where a live preview or a repository exists, the key is on the entry.",
+    "preview-alt": "{title} — screenshot",
+    "capture": "Screenshot",
+    "capture-video": "Screen capture",
+    "no-link": "Not public"
   },
   "contact": {
     "title": "Contact me",
@@ -302,8 +445,14 @@
           "max": "Message must be less than 500 characters.",
           "refine": "Message must not contain URLs."
         }
-      }
-    }
+      },
+      "title": "Send a message",
+      "email": "Email",
+      "sending": "Sending"
+    },
+    "direct": "Direct",
+    "direct-note": "Prefer your own mail client? The address is below.",
+    "availability": "Open to full-time remote roles and freelance work"
   },
   "pagination": {
     "next": "Next",
@@ -327,7 +476,61 @@
   },
   "not-found": {
     "title": "404",
-    "description": "Congratulations! You found a page that doesn't exist. 🎉",
-    "button": "Go back home"
+    "description": "Congratulations! You found a page that doesn't exist.",
+    "button": "Go back home",
+    "status": "Page not in transmission",
+    "hint": "Or key a page number in the header — {page} is the front page."
+  },
+  "teletext": {
+    "service": "Shopify App Developer",
+    "latest": "Latest",
+    "profile": "Profile",
+    "subpages": "Subpages",
+    "hold": "Hold",
+    "on-air": "On air",
+    "index-label": "Service index",
+    "reveal": "Reveal",
+    "conceal": "Conceal",
+    "email-label": "Email address",
+    "skip-to-content": "Skip to content",
+    "back-to-index": "Back to the index",
+    "index": {
+      "contact": "Available for work — get in touch"
+    },
+    "page-jump": {
+      "label": "Page",
+      "hint": "Key a three-digit page number to jump: 100 profile, 200 career, 300 projects, 400 blog, 500 contact.",
+      "not-found": "No page"
+    },
+    "fastext": {
+      "label": "Fastext keys",
+      "contact": "Contact",
+      "projects": "Projects",
+      "cv": "CV",
+      "index": "Index"
+    }
+  },
+  "figures": {
+    "title": "By the numbers",
+    "years": {
+      "label": "Years in production",
+      "note": "Since 2023"
+    },
+    "rating": {
+      "label": "App Store rating",
+      "note": "SpeedCart, Shopify App Store"
+    },
+    "interviews": {
+      "label": "Technical interviews",
+      "note": "Conducted at OctiDev"
+    },
+    "mentored": {
+      "label": "Engineers mentored",
+      "note": "Interns and juniors"
+    },
+    "sites": {
+      "label": "Client sites delivered",
+      "note": "Freelance IT Lab, 2018–2020"
+    }
   }
 }

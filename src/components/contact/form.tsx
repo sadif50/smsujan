@@ -3,36 +3,35 @@
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader
-} from '@/components/ui/card'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { useToast } from '@/components/ui/use-toast'
 import { useTranslations } from 'next-intl'
-import { Loader2 } from 'lucide-react'
+import { useToast } from '@/components/ui/use-toast'
 import { getFormSchema, type FormValues } from '@/lib/validation'
+import { cn } from '@/lib/utils'
 
+/**
+ * The contact form, set as teletext input rows.
+ *
+ * Fields are bounded cells that take a yellow border on focus, the way the
+ * board's ACTIVE text input does. Errors are red and they name the problem —
+ * red is this palette's alert colour and it is not spent on anything else.
+ * The submit path, the Resend endpoint and the honeypot are unchanged.
+ */
 export function ContactForm() {
   const { toast } = useToast()
   const t = useTranslations()
   const formSchema = getFormSchema(t)
 
-  const form = useForm<FormValues>({
+  const {
+    register,
+    handleSubmit,
+    formState,
+    watch,
+    setError,
+    clearErrors,
+    reset
+  } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    mode: 'onChange',
+    mode: 'onBlur',
     defaultValues: {
       firstName: '',
       lastName: '',
@@ -42,12 +41,9 @@ export function ContactForm() {
     }
   })
 
-  const { handleSubmit, formState, control, watch, setError, clearErrors } =
-    form
-  const { isSubmitting } = formState
+  const { isSubmitting, errors } = formState
 
-  /* Watches for changes in the form fields and checks if the message field contains any URLs.
-  If a URL is found, it sets an error message for the message field. */
+  /* Links in the message body are the spam signature this form gets hit with. */
   useEffect(() => {
     const subscription = watch((value, { name }) => {
       if (name === 'message' && /http|www|href/.test(value.message ?? '')) {
@@ -55,17 +51,17 @@ export function ContactForm() {
           type: 'manual',
           message: t('contact.form.message-watch')
         })
-      } else {
+      } else if (name === 'message') {
         clearErrors('message')
       }
     })
     return () => {
       subscription.unsubscribe()
     }
-  }, [watch, setError, clearErrors])
+  }, [watch, setError, clearErrors, t])
 
-  async function onSubmit(data: FormValues) {
-    if (data.honeypot) {
+  async function onSubmit(formValues: FormValues) {
+    if (formValues.honeypot) {
       toast({
         title: t('contact.form.on-submit.title'),
         description: t('contact.form.on-submit.description'),
@@ -74,23 +70,18 @@ export function ContactForm() {
       return
     }
 
-    const formData = new FormData()
-    Object.entries(data).forEach(([key, value]) => {
-      if (value) {
-        formData.append(key, value)
-      }
-    })
-
     try {
       const response = await fetch('/api/send', {
         method: 'POST',
         body: JSON.stringify({
-          firstName: data.firstName,
-          lastName: data.lastName,
-          email: data.email,
-          message: data.message
+          firstName: formValues.firstName,
+          lastName: formValues.lastName,
+          email: formValues.email,
+          message: formValues.message
         })
       })
+
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`)
 
       await response.json()
       toast({
@@ -98,8 +89,8 @@ export function ContactForm() {
         description: t('contact.form.ok.description'),
         variant: 'default'
       })
-      form.reset()
-    } catch (error) {
+      reset()
+    } catch {
       toast({
         title: t('contact.form.error.title'),
         description: t('contact.form.error.description'),
@@ -108,132 +99,138 @@ export function ContactForm() {
     }
   }
 
+  const fieldClasses = (invalid: boolean) =>
+    cn(
+      'w-full border bg-transparent px-2.5 py-2 text-[0.8125rem] tracking-[0.02em] text-tt-body',
+      'placeholder:text-tt-dim focus:outline-none',
+      invalid
+        ? 'border-tt-field-red focus:border-tt-field-red'
+        : 'border-tt-rule-strong focus:border-tt-field-yellow'
+    )
+
+  const labelClasses =
+    'mb-1.5 block text-cell font-bold uppercase tracking-[0.12em] text-tt-data'
+
   return (
-    <div className='flex justify-center items-center'>
-      <Card className='w-full max-w-3xl'>
-        <CardHeader>
-          <CardDescription className='font-mono text-pretty'>
-            {t('contact.form.card-description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form noValidate onSubmit={handleSubmit(onSubmit)}>
-              <div className='space-y-4'>
-                <div className='grid grid-cols-2 gap-4'>
-                  <div className='space-y-2'>
-                    <FormField
-                      control={control}
-                      name='firstName'
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('contact.form.first-name')}</FormLabel>
-                          <FormControl>
-                            <Input
-                              {...field}
-                              id='first-name'
-                              placeholder={t(
-                                'contact.form.first-name-placeholder'
-                              )}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                  <div className='space-y-2'>
-                    <FormField
-                      control={control}
-                      name='lastName'
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('contact.form.last-name')}</FormLabel>
-                          <FormControl>
-                            <Input
-                              {...field}
-                              id='last-name'
-                              placeholder={t(
-                                'contact.form.last-name-placeholder'
-                              )}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                </div>
-                <div className='space-y-2'>
-                  <FormField
-                    control={control}
-                    name='email'
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input
-                            {...field}
-                            id='email'
-                            placeholder={t('contact.form.email-placeholder')}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <div className='space-y-2'>
-                  <FormField
-                    control={control}
-                    name='message'
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('contact.form.message')}</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            {...field}
-                            id='message'
-                            placeholder={t('contact.form.message-placeholder')}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                {/* Honeypot Field */}
-                <div style={{ display: 'none' }}>
-                  <FormField
-                    control={control}
-                    name='honeypot'
-                    render={({ field }) => (
-                      <FormItem>
-                        <Input
-                          {...field}
-                          id='honeypot'
-                          tabIndex={-1}
-                          autoComplete='off'
-                        />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              </div>
-              <Button
-                type='submit'
-                disabled={isSubmitting}
-                className='w-full mt-6'
-              >
-                {isSubmitting && (
-                  <Loader2 className='mr-2 h-4 w-4 animate-spin' />
-                )}
-                {t('contact.form.submit')}
-              </Button>
-            </form>
-          </Form>
-        </CardContent>
-      </Card>
-    </div>
+    <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+      <p className="text-[0.8125rem] leading-relaxed text-tt-body">
+        {t('contact.form.card-description')}
+      </p>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="first-name" className={labelClasses}>
+            {t('contact.form.first-name')}
+          </label>
+          <input
+            id="first-name"
+            autoComplete="given-name"
+            aria-invalid={errors.firstName ? 'true' : undefined}
+            aria-describedby={errors.firstName ? 'first-name-error' : undefined}
+            placeholder={t('contact.form.first-name-placeholder')}
+            className={fieldClasses(Boolean(errors.firstName))}
+            {...register('firstName')}
+          />
+          {errors.firstName && (
+            <p id="first-name-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+              {errors.firstName.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="last-name" className={labelClasses}>
+            {t('contact.form.last-name')}
+          </label>
+          <input
+            id="last-name"
+            autoComplete="family-name"
+            aria-invalid={errors.lastName ? 'true' : undefined}
+            aria-describedby={errors.lastName ? 'last-name-error' : undefined}
+            placeholder={t('contact.form.last-name-placeholder')}
+            className={fieldClasses(Boolean(errors.lastName))}
+            {...register('lastName')}
+          />
+          {errors.lastName && (
+            <p id="last-name-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+              {errors.lastName.message}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="email" className={labelClasses}>
+          {t('contact.form.email')}
+        </label>
+        <input
+          id="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          aria-invalid={errors.email ? 'true' : undefined}
+          aria-describedby={errors.email ? 'email-error' : undefined}
+          placeholder={t('contact.form.email-placeholder')}
+          className={fieldClasses(Boolean(errors.email))}
+          {...register('email')}
+        />
+        {errors.email && (
+          <p id="email-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+            {errors.email.message}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="message" className={labelClasses}>
+          {t('contact.form.message')}
+        </label>
+        <textarea
+          id="message"
+          rows={6}
+          aria-invalid={errors.message ? 'true' : undefined}
+          aria-describedby={errors.message ? 'message-error' : undefined}
+          placeholder={t('contact.form.message-placeholder')}
+          className={cn(fieldClasses(Boolean(errors.message)), 'resize-y')}
+          {...register('message')}
+        />
+        {errors.message && (
+          <p id="message-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+            {errors.message.message}
+          </p>
+        )}
+      </div>
+
+      {/* Honeypot — hidden from people, irresistible to bots. */}
+      <div className="hidden" aria-hidden="true">
+        <input
+          id="honeypot"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('honeypot')}
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className={cn(
+          'flex items-center justify-center gap-2 border border-tt-field-yellow px-4 py-2.5',
+          'text-xs font-bold uppercase tracking-[0.14em] transition-colors',
+          isSubmitting
+            ? 'cursor-wait bg-tt-field-yellow/40 text-tt-body'
+            : 'bg-tt-field-yellow text-tt-on-field hover:bg-transparent hover:text-tt-headline'
+        )}
+      >
+        {isSubmitting ? (
+          <span className="tt-cursor">{t('contact.form.sending')}</span>
+        ) : (
+          <>
+            {t('contact.form.submit')}
+            <span aria-hidden="true">&gt;</span>
+          </>
+        )}
+      </button>
+    </form>
   )
 }

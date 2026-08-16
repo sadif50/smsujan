@@ -6,7 +6,6 @@ export interface AvatarProps {
 export interface LinksProps {
   title: string
   url: string
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
 }
 
 export interface ContactEmailTemplateProps {
@@ -34,7 +33,6 @@ export type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>
 
 export interface TagsProps {
   name: string
-  icon: IconComponent
 }
 
 export interface ProjectLinkProps {

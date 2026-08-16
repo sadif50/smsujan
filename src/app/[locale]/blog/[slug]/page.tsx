@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     .slice(0, 3); // Limit to 3 related posts
 
   return (
-    <Section className="w-full max-w-4xl">
+    <Section id="article">
       <ArticleStructuredData post={post} locale={locale} />
       <BlogPostComponent
         post={post}

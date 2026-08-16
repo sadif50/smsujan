@@ -2,65 +2,84 @@
 
 import { Link } from 'next-view-transitions'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import type { BlogPost } from '@/types'
 import { withLocale } from '@/lib/seo'
-import { formatDistanceToNow } from 'date-fns'
+import { PAGES } from '@/constants'
+import { cn } from '@/lib/utils'
+
+/** Articles are addressed as subpages of magazine 400, by their stable id. */
+export function pageForPost(post: BlogPost): number {
+  return PAGES.blog + Number(post.id)
+}
 
 interface BlogCardProps {
   post: BlogPost
   locale: string
+  className?: string
 }
 
-export function BlogCard({ post, locale }: BlogCardProps) {
+/**
+ * An article entry, set as a teletext content card: a field header carrying
+ * the title and its page address, then the standfirst and the tags.
+ */
+export function BlogCard({ post, locale, className }: BlogCardProps) {
   const t = useTranslations()
-  
-  const formattedDate = formatDistanceToNow(new Date(post.publishedAt), { 
-    addSuffix: true 
-  })
+
+  const published = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  }).format(new Date(post.publishedAt))
 
   return (
-    <Link
-      href={withLocale(`/blog/${post.slug}`, locale)}
-      className="block group"
-    >
-      <Card className="h-full hover:shadow-lg transition-shadow duration-300 group-hover:border-primary/50">
-        <CardHeader className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>{formattedDate}</span>
-              <span>•</span>
-              <span>{post.readTime} {t('blog.min-read')}</span>
-            </div>
-            {post.featured && (
-              <Badge variant="secondary" className="text-xs">
-                {t('blog.featured')}
-              </Badge>
-            )}
-          </div>
-          <CardTitle className="line-clamp-2 group-hover:text-primary transition-colors">
+    <article className={cn('tt-panel flex flex-col', className)}>
+      <h3
+        className={cn(
+          'tt-bar',
+          post.featured ? 'tt-bar-magenta' : 'tt-bar-cyan'
+        )}
+      >
+        <span className="min-w-0 truncate">
+          {post.featured ? t('blog.featured') : t('blog.article')}
+        </span>
+        <span className="tt-display tt-display-latin shrink-0 text-base leading-none sm:text-lg">
+          {pageForPost(post)}
+        </span>
+      </h3>
+
+      <div className="flex flex-1 flex-col gap-3 p-3 sm:p-4">
+        <Link
+          href={withLocale(`/blog/${post.slug}`, locale)}
+          className="group block"
+        >
+          <h4 className="text-sm font-bold uppercase leading-snug tracking-[0.03em] text-tt-headline group-hover:bg-tt-field-yellow group-hover:text-tt-ground">
             {post.title}
-          </CardTitle>
-          <CardDescription className="line-clamp-3">
-            {post.excerpt}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-2">
-            {post.tags.slice(0, 3).map((tag) => (
-              <Badge key={tag} variant="outline" className="text-xs">
-                {tag}
-              </Badge>
-            ))}
-            {post.tags.length > 3 && (
-              <Badge variant="outline" className="text-xs">
-                +{post.tags.length - 3}
-              </Badge>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-    </Link>
+          </h4>
+        </Link>
+
+        <p className="line-clamp-3 text-[0.8125rem] leading-relaxed text-tt-body">
+          {post.excerpt}
+        </p>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-tt-rule pt-2.5">
+          <time
+            dateTime={post.publishedAt}
+            className="tt-row font-bold text-tt-data"
+          >
+            {published}
+          </time>
+          <span className="text-[0.625rem] uppercase tracking-[0.1em] text-tt-dim">
+            {post.readTime} {t('blog.min-read')}
+          </span>
+          <Link
+            href={withLocale(`/blog/${post.slug}`, locale)}
+            className="ms-auto inline-flex items-center gap-1.5 border border-tt-rule-strong px-2 py-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-tt-body transition-colors hover:bg-tt-body hover:text-tt-ground"
+          >
+            {t('blog.read-more')}
+            <span aria-hidden="true">&gt;</span>
+          </Link>
+        </div>
+      </div>
+    </article>
   )
 }

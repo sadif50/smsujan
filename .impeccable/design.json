@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-17T00:00:00.000Z",
+  "title": "Design System: SM Sujan Teletext Service",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Broadcast Ground",
+        "canonical": "hsl(0 0% 0%)",
+        "note": "Pure black in the broadcast theme; the proof theme lifts it to hsl(40 20% 97%) warm paper.",
+        "tonalRamp": ["hsl(0 0% 0%)", "hsl(0 0% 6%)", "hsl(0 0% 12%)", "hsl(0 0% 22%)", "hsl(0 0% 40%)", "hsl(0 0% 62%)", "hsl(0 0% 84%)", "hsl(40 20% 97%)"]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Signal White",
+        "canonical": "hsl(0 0% 100%)",
+        "note": "Body copy. Flips to hsl(0 0% 4%) on paper.",
+        "tonalRamp": ["hsl(0 0% 4%)", "hsl(0 0% 15%)", "hsl(0 0% 28%)", "hsl(0 0% 42%)", "hsl(0 0% 56%)", "hsl(0 0% 70%)", "hsl(0 0% 85%)", "hsl(0 0% 100%)"]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "hsl(0 0% 62%)",
+        "note": "Captions, sources, notes, timezone, copyright. hsl(0 0% 34%) on paper.",
+        "tonalRamp": ["hsl(0 0% 15%)", "hsl(0 0% 24%)", "hsl(0 0% 34%)", "hsl(0 0% 45%)", "hsl(0 0% 55%)", "hsl(0 0% 62%)", "hsl(0 0% 78%)", "hsl(0 0% 92%)"]
+      },
+      "headline": {
+        "role": "primary",
+        "displayName": "Broadcast Yellow",
+        "canonical": "hsl(60 100% 50%)",
+        "note": "Headlines and the primary action. Darkens to hsl(46 100% 25%) as type on paper; as a field it holds hsl(52 100% 50%).",
+        "tonalRamp": ["hsl(55 100% 15%)", "hsl(50 100% 22%)", "hsl(46 100% 25%)", "hsl(50 100% 39%)", "hsl(55 100% 47%)", "hsl(60 100% 50%)", "hsl(60 100% 70%)", "hsl(60 100% 88%)"]
+      },
+      "data": {
+        "role": "secondary",
+        "displayName": "Broadcast Cyan",
+        "canonical": "hsl(180 100% 50%)",
+        "note": "Live data, figures, metadata, links, and the rule colour in the broadcast theme. hsl(190 100% 26%) on paper.",
+        "tonalRamp": ["hsl(190 100% 12%)", "hsl(190 100% 19%)", "hsl(190 100% 26%)", "hsl(187 100% 35%)", "hsl(184 100% 43%)", "hsl(180 100% 50%)", "hsl(180 100% 70%)", "hsl(180 100% 88%)"]
+      },
+      "status": {
+        "role": "tertiary",
+        "displayName": "Broadcast Green",
+        "canonical": "hsl(120 100% 50%)",
+        "note": "Status only: available, on air, shipped, HOLD, badges. Also the prose code colour. hsl(125 78% 27%) on paper.",
+        "tonalRamp": ["hsl(125 78% 13%)", "hsl(125 78% 20%)", "hsl(125 78% 27%)", "hsl(125 72% 38%)", "hsl(122 90% 44%)", "hsl(120 100% 50%)", "hsl(120 100% 70%)", "hsl(120 100% 88%)"]
+      },
+      "feature": {
+        "role": "tertiary",
+        "displayName": "Broadcast Magenta",
+        "canonical": "hsl(300 100% 50%)",
+        "note": "Feature and editor's pick. hsl(302 100% 32%) on paper; as a field hsl(302 100% 40%) taking white type.",
+        "tonalRamp": ["hsl(302 100% 14%)", "hsl(302 100% 23%)", "hsl(302 100% 32%)", "hsl(302 100% 40%)", "hsl(301 100% 45%)", "hsl(300 100% 50%)", "hsl(300 100% 72%)", "hsl(300 100% 89%)"]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Broadcast Red",
+        "canonical": "hsl(0 100% 50%)",
+        "note": "Alerts, errors, required state, REVEAL. hsl(0 100% 38%) on paper; as a field hsl(0 100% 44%).",
+        "tonalRamp": ["hsl(0 100% 14%)", "hsl(0 100% 24%)", "hsl(0 100% 31%)", "hsl(0 100% 38%)", "hsl(0 100% 44%)", "hsl(0 100% 50%)", "hsl(0 100% 72%)", "hsl(0 100% 89%)"]
+      },
+      "nav-field": {
+        "role": "secondary",
+        "displayName": "Navigation Blue",
+        "canonical": "hsl(240 100% 34%)",
+        "note": "A field only, never type — 2.4:1 as text on black. hsl(236 88% 32%) on paper.",
+        "tonalRamp": ["hsl(240 100% 12%)", "hsl(240 100% 20%)", "hsl(240 100% 27%)", "hsl(240 100% 34%)", "hsl(238 95% 42%)", "hsl(240 100% 50%)", "hsl(240 100% 72%)", "hsl(240 100% 89%)"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "hsl(180 100% 50% / 0.42)",
+        "note": "The 1px boundary of every region. Cyan at 42%/85% in the broadcast theme, black at 32%/62% on paper.",
+        "tonalRamp": ["hsl(180 100% 50% / 0.1)", "hsl(180 100% 50% / 0.2)", "hsl(180 100% 50% / 0.32)", "hsl(180 100% 50% / 0.42)", "hsl(180 100% 50% / 0.55)", "hsl(180 100% 50% / 0.7)", "hsl(180 100% 50% / 0.85)", "hsl(180 100% 50% / 1)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Handjet Display",
+        "purpose": "Page addresses, page headlines, the wordmark, figure numerals. Requires the ELGR/ELSH axes — without them next/font serves a static instance and the lettering renders as thin pixels rather than square cells."
+      },
+      "headline": {
+        "displayName": "Martian Mono Headline",
+        "purpose": "Job titles, article titles inside cards, block headings."
+      },
+      "title": {
+        "displayName": "Field Bar",
+        "purpose": "The .tt-bar region header. Steps 0.75rem to 0.8125rem at 640px so narrow screens never truncate more of the title."
+      },
+      "body": {
+        "displayName": "Data Row",
+        "purpose": "The .tt-row step — index rows, career bullets, dates, and anything holding column discipline. Tabular numerals."
+      },
+      "prose": {
+        "displayName": "Geist Mono Reading",
+        "purpose": "Article bodies and the profile long read, at a 68ch measure. The one region where the lattice relaxes."
+      },
+      "label": {
+        "displayName": "Cell Label",
+        "purpose": "The text-cell step — rule labels, captions, badges, tag chips, status lines, form labels."
+      },
+      "bangla": {
+        "displayName": "Anek Bangla",
+        "purpose": "Bengali sets proportionally inside the row; tracking forced to 0 and the display glow disabled under :lang(bn)."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "key-switch", "value": "120ms steps(2, end)", "purpose": "Background and colour on a key inverting to a solid field. Stepped, not eased — this world switches rather than fades." },
+      { "name": "tt-tune-in", "value": "260ms cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "The receiver acquiring the page: opacity 0.55 and 2px of rise on the hero's thesis block." },
+      { "name": "page-cycle", "value": "7 frames at 55ms", "purpose": "The header page counter cycling random addresses before it settles. Skipped entirely under prefers-reduced-motion; the true number is what server-renders." },
+      { "name": "tt-cursor", "value": "1.06s steps(1, end) infinite", "purpose": "The decoder cursor blink on a submitting form. Pinned to opacity 1 under reduced motion." },
+      { "name": "reduced-motion", "value": "animation-duration: 0.001ms; transition-duration: 0.001ms", "purpose": "Global collapse of all motion under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "shell-max", "value": "92rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Key",
+      "kind": "button",
+      "refersTo": "key",
+      "description": "The button primitive: a bounded cell that inverts to a solid field on hover, focus or press.",
+      "html": "<a href=\"#\" class=\"ds-key ds-key-yellow\"><span class=\"ds-key-label\">DOWNLOAD CV</span><span class=\"ds-key-chevron\" aria-hidden=\"true\">&gt;</span></a>",
+      "css": ".ds-key { display: inline-flex; align-items: center; gap: 0.5ch; border: 1px solid currentColor; border-radius: 0; padding: 0.25rem 0.625rem; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5; white-space: nowrap; text-decoration: none; background: transparent; transition: background-color 120ms steps(2, end), color 120ms steps(2, end); } .ds-key-yellow { color: hsl(var(--tt-headline)); } .ds-key-cyan { color: hsl(var(--tt-data)); } .ds-key-chevron { margin-inline-start: auto; padding-inline-start: 0.5rem; } .ds-key:hover, .ds-key:focus-visible { background: currentColor; } .ds-key:hover > *, .ds-key:focus-visible > * { color: hsl(var(--tt-ground)); } .ds-key:focus-visible { outline: 2px solid hsl(var(--tt-field-yellow)); outline-offset: 2px; }"
+    },
+    {
+      "name": "FASTEXT Bar",
+      "kind": "nav",
+      "refersTo": "fastext-key",
+      "description": "Four coloured keys pinned to the foot of every route. The CV lives on the yellow key.",
+      "html": "<nav class=\"ds-fastext\" aria-label=\"Fastext\"><a class=\"ds-fastext-key ds-fastext-red\" href=\"#\"><span aria-hidden=\"true\">&gt;</span><span>CONTACT</span></a><a class=\"ds-fastext-key ds-fastext-green\" href=\"#\"><span aria-hidden=\"true\">&gt;</span><span>PROJECTS</span></a><a class=\"ds-fastext-key ds-fastext-yellow\" href=\"#\"><span aria-hidden=\"true\">&gt;</span><span>CV</span></a><a class=\"ds-fastext-key ds-fastext-cyan\" href=\"#\"><span aria-hidden=\"true\">&gt;</span><span>INDEX</span></a></nav>",
+      "css": ".ds-fastext { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid hsl(var(--tt-rule) / var(--tt-rule-strong-alpha)); background: hsl(var(--tt-ground)); } .ds-fastext-key { display: flex; height: 2.75rem; align-items: center; justify-content: center; gap: 0.375rem; padding: 0 0.25rem; border-radius: 0; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1; text-transform: uppercase; text-decoration: none; color: hsl(var(--tt-on-field)); transition: filter 120ms steps(2, end); } .ds-fastext-red { background: hsl(var(--tt-field-red)); } .ds-fastext-green { background: hsl(var(--tt-field-green)); } .ds-fastext-yellow { background: hsl(var(--tt-field-yellow)); } .ds-fastext-cyan { background: hsl(var(--tt-field-cyan)); } .ds-fastext-key:hover { filter: brightness(1.1); } .ds-fastext-key:focus-visible { outline: 2px solid hsl(var(--tt-field-yellow)); outline-offset: -4px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A hairline-bounded region with a solid field header carrying its role hue and its page address.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-bar ds-panel-bar-cyan\"><span>LATEST</span><span class=\"ds-panel-address\">01/06</span></h2><div class=\"ds-panel-body\"><p class=\"ds-panel-copy\">A bounded region. Its header hue states what kind of region it is: yellow for a headline, cyan for data, magenta for a feature, green for status.</p></div></section>",
+      "css": ".ds-panel { border: 1px solid hsl(var(--tt-rule) / var(--tt-rule-alpha)); border-radius: 0; background: hsl(var(--tt-panel)); } .ds-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2rem; margin: 0; padding: 0.3125rem 0.625rem; font-family: var(--font-mono-ui), ui-monospace, monospace; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.35; color: hsl(var(--tt-on-field)); } .ds-panel-bar-yellow { background: hsl(var(--tt-field-yellow)); } .ds-panel-bar-cyan { background: hsl(var(--tt-field-cyan)); } .ds-panel-bar-magenta { background: hsl(var(--tt-field-magenta)); color: hsl(var(--tt-on-field-invert)); } .ds-panel-bar-green { background: hsl(var(--tt-field-green)); color: hsl(var(--tt-on-field-invert)); } .ds-panel-address { font-family: var(--font-display), ui-monospace, monospace; font-variation-settings: \"ELSH\" 0, \"ELGR\" 2; font-weight: 700; letter-spacing: 0.045em; font-size: 1rem; line-height: 1; color: inherit; flex-shrink: 0; } .ds-panel-body { padding: 0.75rem; } .ds-panel-copy { margin: 0; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.7; color: hsl(var(--tt-body)); } @media (min-width: 640px) { .ds-panel-bar { font-size: 0.8125rem; } .ds-panel-body { padding: 1rem; } }"
+    },
+    {
+      "name": "Index List",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "The numbered index: a ruled list of page addresses, not a grid of cards. Hover inverts the title alone.",
+      "html": "<ul class=\"ds-index\"><li><a class=\"ds-index-row\" href=\"#\"><span class=\"ds-index-page\">201</span><span class=\"ds-index-title\">Kodezen Limited — Software Engineer</span><span class=\"ds-index-note\">PRESENT</span></a></li><li><a class=\"ds-index-row\" href=\"#\"><span class=\"ds-index-page ds-index-page-feature\">406</span><span class=\"ds-index-title\">What a Non-Technical Interview Taught Me</span><span class=\"ds-index-note\">6 MIN</span></a></li></ul>",
+      "css": ".ds-index { list-style: none; margin: 0; padding: 0; } .ds-index > li + li { border-top: 1px solid hsl(var(--tt-rule) / var(--tt-rule-alpha)); } .ds-index-row { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.375rem 0; text-decoration: none; font-family: var(--font-mono-ui), ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 0.8125rem; line-height: 1.7; transition: color 120ms steps(2, end); } .ds-index-page { flex-shrink: 0; font-weight: 700; color: hsl(var(--tt-status)); } .ds-index-page-feature { color: hsl(var(--tt-feature)); } .ds-index-title { flex: 1 1 auto; min-width: 0; color: hsl(var(--tt-body)); } .ds-index-note { flex-shrink: 0; white-space: nowrap; padding-inline-start: 0.25rem; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; color: hsl(var(--tt-dim)); } .ds-index-row:hover .ds-index-title { background: hsl(var(--tt-body)); color: hsl(var(--tt-ground)); } .ds-index-row:hover .ds-index-note { color: hsl(var(--tt-body)); } .ds-index-row:focus-visible { outline: 2px solid hsl(var(--tt-field-yellow)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Figures",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Verified numbers set as broadcast scores: an enormous cyan display numeral over a small label and a dim source note.",
+      "html": "<dl class=\"ds-figures\"><div class=\"ds-figure\"><dt class=\"ds-figure-label\">YEARS SHIPPING</dt><dd class=\"ds-figure-value\">3+</dd><p class=\"ds-figure-note\">SINCE 2022</p></div><div class=\"ds-figure\"><dt class=\"ds-figure-label\">APP STORE RATING</dt><dd class=\"ds-figure-value\">5.00</dd><p class=\"ds-figure-note\">VERIFIED</p></div></dl>",
+      "css": ".ds-figures { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; } .ds-figure { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem; border-bottom: 1px solid hsl(var(--tt-rule) / var(--tt-rule-alpha)); border-right: 1px solid hsl(var(--tt-rule) / var(--tt-rule-alpha)); } .ds-figure:last-child { border-right: 0; } .ds-figure-label { margin: 0; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.6875rem; font-weight: 700; line-height: 1.25; letter-spacing: 0.1em; text-transform: uppercase; color: hsl(var(--tt-body)); } .ds-figure-value { margin: 0; font-family: var(--font-display), ui-monospace, monospace; font-variation-settings: \"ELSH\" 0, \"ELGR\" 2; font-weight: 700; letter-spacing: 0.045em; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1; text-transform: uppercase; color: hsl(var(--tt-data)); } .ds-figure-note { margin: 0; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.625rem; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: hsl(var(--tt-dim)); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A bounded input cell that takes a yellow border on focus and a red one when invalid.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-email\">EMAIL</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" placeholder=\"you@example.com\"><p class=\"ds-field-error\">ENTER A VALID EMAIL ADDRESS</p></div>",
+      "css": ".ds-field-label { display: block; margin-bottom: 0.375rem; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(var(--tt-data)); } .ds-input { width: 100%; border: 1px solid hsl(var(--tt-rule) / var(--tt-rule-strong-alpha)); border-radius: 0; background: transparent; padding: 0.5rem 0.625rem; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.8125rem; letter-spacing: 0.02em; color: hsl(var(--tt-body)); } .ds-input::placeholder { color: hsl(var(--tt-dim)); } .ds-input:focus { outline: none; border-color: hsl(var(--tt-field-yellow)); } .ds-input[aria-invalid=\"true\"], .ds-input[aria-invalid=\"true\"]:focus { border-color: hsl(var(--tt-field-red)); } .ds-field-error { margin: 0.25rem 0 0; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(var(--tt-alert)); }"
+    },
+    {
+      "name": "Navigation Field",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "The blue navigation strip. Blue is a field only; the page you are on is the key that has inverted to yellow.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Service\"><a class=\"ds-nav-key ds-nav-key-active\" href=\"#\" aria-current=\"page\"><span class=\"ds-nav-page\">100</span><span>PROFILE</span></a><a class=\"ds-nav-key\" href=\"#\"><span class=\"ds-nav-page\">200</span><span>CAREER</span></a><a class=\"ds-nav-key\" href=\"#\"><span class=\"ds-nav-page\">300</span><span>PROJECTS</span></a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 0.25rem; padding: 0.375rem 0.75rem; background: hsl(var(--tt-nav-field)); border-bottom: 1px solid hsl(var(--tt-rule) / var(--tt-rule-strong-alpha)); } .ds-nav-key { display: flex; align-items: baseline; gap: 0.375rem; padding: 0.25rem 0.5rem; border-radius: 0; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1; text-transform: uppercase; text-decoration: none; color: hsl(var(--tt-nav-fg)); transition: background-color 120ms steps(2, end), color 120ms steps(2, end); } .ds-nav-page { font-variant-numeric: tabular-nums; } .ds-nav-key:hover { background: hsl(var(--tt-nav-fg)); color: hsl(var(--tt-nav-field)); } .ds-nav-key-active { background: hsl(var(--tt-field-yellow)); color: hsl(var(--tt-on-field)); } .ds-nav-key:focus-visible { outline: 2px solid hsl(var(--tt-field-yellow)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Page Jump",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Teletext's whole input model: three digits routes you. Any digit pressed outside a text field starts the code.",
+      "html": "<div class=\"ds-jump\"><label class=\"ds-jump-label\" for=\"ds-jump-input\">PAGE</label><input class=\"ds-jump-input\" id=\"ds-jump-input\" type=\"text\" inputmode=\"numeric\" maxlength=\"3\" placeholder=\"___\"></div>",
+      "css": ".ds-jump { display: inline-flex; align-items: center; gap: 0.5rem; background: hsl(var(--tt-nav-field)); padding: 0.375rem 0.5rem; } .ds-jump-label { font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(var(--tt-nav-fg) / 0.8); } .ds-jump-input { width: 4.5ch; border: 1px solid hsl(var(--tt-nav-fg) / 0.45); border-radius: 0; background: transparent; padding: 0.125rem 0.25rem; text-align: center; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; color: hsl(var(--tt-nav-fg)); } .ds-jump-input::placeholder { color: hsl(var(--tt-nav-fg) / 0.4); } .ds-jump-input:focus { outline: none; border-color: hsl(var(--tt-field-yellow)); color: hsl(var(--tt-field-yellow)); } .ds-jump-input[aria-invalid=\"true\"] { border-color: hsl(var(--tt-field-red)); color: hsl(var(--tt-field-red)); }"
+    },
+    {
+      "name": "Reveal",
+      "kind": "custom",
+      "refersTo": "key",
+      "description": "The concealed-content control. The content is always live in the markup; REVEAL only controls whether the decoder draws it.",
+      "html": "<span class=\"ds-reveal\"><span class=\"ds-reveal-content\"><a href=\"#\">smsujon50@gmail.com</a></span><button class=\"ds-reveal-key\" type=\"button\" aria-expanded=\"false\">REVEAL</button></span>",
+      "css": ".ds-reveal { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; } .ds-reveal-content { background: hsl(var(--tt-data)); color: transparent; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.7; transition: color 120ms steps(2, end); } .ds-reveal-content a { color: transparent; text-decoration: none; } .ds-reveal-key { flex-shrink: 0; border: 1px solid hsl(var(--tt-field-red)); border-radius: 0; background: transparent; padding: 0.125rem 0.375rem; font-family: var(--font-mono-ui), ui-monospace, monospace; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1; text-transform: uppercase; color: hsl(var(--tt-alert)); transition: background-color 120ms steps(2, end), color 120ms steps(2, end); } .ds-reveal-key:hover { background: hsl(var(--tt-field-red)); color: hsl(var(--tt-ground)); } .ds-reveal-key[aria-expanded=\"true\"] { background: hsl(var(--tt-field-red)); color: hsl(var(--tt-on-field)); } .ds-reveal-key:focus-visible { outline: 2px solid hsl(var(--tt-field-yellow)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Block Mosaic",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Authored bitmap graphics rendered as merged horizontal runs of square cells. There is no icon library in the content chrome.",
+      "html": "<svg class=\"ds-mosaic\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"7.07\" y=\"0.07\" width=\"1.86\" height=\"0.86\"/><rect x=\"7.07\" y=\"1.07\" width=\"1.86\" height=\"0.86\"/><rect x=\"6.07\" y=\"2.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"6.07\" y=\"3.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"1.07\" y=\"4.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"6.07\" y=\"4.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"11.07\" y=\"4.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"1.07\" y=\"5.07\" width=\"13.86\" height=\"0.86\"/><rect x=\"2.07\" y=\"6.07\" width=\"11.86\" height=\"0.86\"/><rect x=\"3.07\" y=\"7.07\" width=\"9.86\" height=\"0.86\"/><rect x=\"3.07\" y=\"8.07\" width=\"9.86\" height=\"0.86\"/><rect x=\"2.07\" y=\"9.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"10.07\" y=\"9.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"2.07\" y=\"10.07\" width=\"2.86\" height=\"0.86\"/><rect x=\"11.07\" y=\"10.07\" width=\"2.86\" height=\"0.86\"/><rect x=\"1.07\" y=\"11.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"11.07\" y=\"11.07\" width=\"3.86\" height=\"0.86\"/><rect x=\"1.07\" y=\"12.07\" width=\"2.86\" height=\"0.86\"/><rect x=\"12.07\" y=\"12.07\" width=\"2.86\" height=\"0.86\"/></svg>",
+      "css": ".ds-mosaic { display: block; width: 4rem; height: 4rem; color: hsl(var(--tt-headline)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Broadcast Service",
+    "overview": "This is a portfolio transmitted rather than published. Every route carries a three-digit page address, every address is keyable from the header, and the whole surface behaves the way a receiver behaves: a masthead announcing the page, a field of coloured keys, ruled regions of addressed rows, and a FASTEXT bar pinned to the foot of the transmission. The addressing is not costume — routeForPage() resolves a typed code to a real route, and typing any digit anywhere on the page starts a code.\n\nColour here is semantic and only semantic. The broadcast eight each carry exactly one job, and that job is identical in both themes: yellow is the headline and the primary action, cyan is live data and metadata, white is body, red is alert and REVEAL, green is status, magenta is feature, blue is the navigation field, black is ground. Nothing is ever tinted for decoration; a colour appearing anywhere is a claim about what that element is.\n\nThe two themes are two renditions of one world, not a palette and its inversion. Dark is the broadcast scene: pure saturated values on pure black. Light is the studio page-proof: the same roles printed on paper, with text-bearing hues darkened to their AA-passing print equivalents while any hue used as a field keeps its pure value and takes black type. Density is high and deliberate — hairline rules bound every region, block-mosaic graphics are assembled from character cells, and there is not one rounded corner in the build.",
+    "keyCharacteristics": [
+      "Every route is a numbered page (100/200/300/400/500/404), keyable from the header",
+      "Semantic-only colour: eight hues, eight jobs, identical across themes",
+      "Zero border radius, enforced globally with border-radius: 0 !important",
+      "Hairline-bounded regions with solid coloured field headers carrying black type",
+      "Handjet cell-built display type, Martian Mono for all UI and data",
+      "Authored block-mosaic bitmaps instead of an icon library",
+      "Static scanline overlay and one authored motion moment"
+    ],
+    "rules": [
+      { "name": "The One Job Rule", "body": "Each of the eight hues carries exactly one meaning and that meaning does not change between themes, pages, or components. A green border means status. A red border means alert. If an element needs a colour and has no role, it is white, dim, or a rule.", "section": "colors" },
+      { "name": "The Inversion Rule", "body": "A control filled with a text-role colour flips its label to --tt-ground; a control filled with a field colour flips its label to --tt-on-field. Getting this backwards is what breaks the proof theme — black on dark teal fails, and ground-coloured type on a pure yellow field fails. Check which family the fill came from before you pick the label colour.", "section": "colors" },
+      { "name": "The Field-Only Blue Rule", "body": "Blue is never type. It is the navigation strip's ground and nothing else. Text on blue is --tt-nav-fg (white) or the inverted yellow field.", "section": "colors" },
+      { "name": "The Yellow Headline Rule", "body": ".tt-page-title is yellow-on-black in the broadcast theme and black-on-a-solid-yellow-field in the proof theme. Pure yellow reads at 19:1 on the broadcast ground and under 2:1 on paper, and darkening it far enough to pass turns it olive — so the proof theme uses the board's other yellow treatment instead. Same role, same reading, both themes.", "section": "colors" },
+      { "name": "The Display-Is-Address Rule", "body": "The cell-built face is reserved for page addresses, page headlines, the wordmark, and the figures' numerals. It never sets a sentence, a label, or a body of copy.", "section": "typography" },
+      { "name": "The Latin Wordmark Rule", "body": ".tt-display-latin keeps Handjet in every locale, including Bengali. The wordmark and page numbers are the service's identity, not translated copy.", "section": "typography" },
+      { "name": "The Bengali Lattice Rule", "body": "Under :lang(bn) the cell lattice still governs row height, rules, fields and block graphics, but Bengali text sets proportionally inside its row: letter-spacing is forced to 0 !important because the tracking that gives Latin labels their broadcast character pulls Bengali conjuncts apart, and .tt-display-glow is disabled because Anek Bangla's heavier strokes bloom into a smear at the same glow alpha.", "section": "typography" },
+      { "name": "The One Measure Rule", "body": "Every band uses .tt-shell. A region that needs to bleed still aligns its content to that measure.", "section": "layout" },
+      { "name": "The No-Shadow Rule", "body": "Shadows do not exist here. If something needs to separate from its neighbour, give it a rule or a field. box-shadow appears nowhere in this system except the display glow, which is a text-shadow and a broadcast artefact, not depth.", "section": "elevation" },
+      { "name": "The Square-Cell Rule", "body": "No radius, no ellipse, no rounded avatar, no pill. If a shape cannot be assembled out of square cells, it does not belong on this service.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do give every new route a three-digit address in PAGES, extend routeForPage() to resolve it, and number its items with subpage() so the page-jump and the index rows keep working.",
+      "Do pick a colour by its job. Yellow means headline or primary action; cyan means data; green means status; red means alert; magenta means feature. A colour with no role is not applied.",
+      "Do apply the Inversion Rule when filling a control: text-role fill → --tt-ground label; field fill → --tt-on-field label (or --tt-on-field-invert on magenta and green).",
+      "Do bound every region with a 1px --tt-rule hairline and title it with a .tt-bar field carrying its page address.",
+      "Do use .tt-display only for addresses, page headlines, the wordmark and figure numerals, and always pair a page's own h1 with .tt-page-title.",
+      "Do draw new graphics as Bitmap arrays and render them through Mosaic.",
+      "Do set data in .tt-row with tabular numerals so columns align across rows.",
+      "Do keep long-form reading in .prose at its 68ch measure."
+    ],
+    "donts": [
+      "Don't introduce a border radius. The global border-radius: 0 !important is the invariant, not a default.",
+      "Don't add a box-shadow, a gradient fill, a blur, or a glassy surface. Separation is a rule or a field.",
+      "Don't set blue as type anywhere. It is the navigation field's ground only.",
+      "Don't put pure yellow type on the proof theme's paper, and don't darken it into olive to try — use the yellow field treatment.",
+      "Don't add colours outside the broadcast eight, including vendor brand hex. Brand SVGs were pulled from the project chips for exactly this reason: they put a second palette on a page whose colours each mean one thing.",
+      "Don't reach for an icon library. Content chrome draws its marks as authored mosaics.",
+      "Don't ease a state change with a long fade. Controls switch in 120ms steps(2, end); the one authored motion moment is the page-number tune-in (260ms, seven 55ms frames) and the cursor blink, both reduced-motion safe.",
+      "Don't put content in a hover-only affordance. The project screenshots were moved out of a tooltip precisely because a recruiter on a phone never saw them.",
+      "Don't let a subpage carousel advance on its own; the reader steps it, and the HOLD badge says so."
+    ]
+  }
+}

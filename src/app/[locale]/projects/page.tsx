@@ -12,6 +12,8 @@ const KEYWORDS = [
     "S M SUJAN portfolio",
     "SM SUJAN work",
     "SpeedCart Shopify app",
+    "BetterCOD",
+    "BetterCOD Shopify app",
     "Shopify COD checkout app",
     "Shopify upsell app",
     "PodcastingBox",
@@ -47,12 +49,10 @@ export async function generateMetadata({
 
 export default function ProjectsPage() {
   return (
-    <div className="flex flex-col flex-1">
-      <Section id="projects" className="pb-24">
+    <Section id="projects">
         <Suspense fallback={<Loader />}>
           <Projects />
         </Suspense>
-      </Section>
-    </div>
+    </Section>
   );
 }
