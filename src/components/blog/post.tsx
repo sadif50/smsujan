@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'next-view-transitions'
 import { useTranslations } from 'next-intl'
-import { BlogCard, pageForPost } from './card'
-import { RuleLabel } from '../tt/panel'
+import { BlogCard } from './card'
+import { Chip } from '../sg/chip'
+import { ActionLink } from '../sg/action'
 import type { BlogPost } from '@/types'
 import { withLocale } from '@/lib/seo'
-import { cn } from '@/lib/utils'
 
 interface BlogPostProps {
   post: BlogPost
@@ -18,10 +18,9 @@ interface BlogPostProps {
 /**
  * A single article page.
  *
- * The lattice deliberately relaxes here: this is the one surface where
- * somebody reads several hundred words in a row, so the measure opens to 68ch
- * and the prose sets in the reading face. Everything around it — the header
- * bar, the page address, the tag keys — stays on the grid.
+ * The one surface where somebody reads several hundred words in a row, so the
+ * measure narrows to a reading column and the display voice steps back. A
+ * progress rule at the very top of the viewport is the only chrome.
  */
 export function BlogPostComponent({
   post,
@@ -65,97 +64,73 @@ export function BlogPostComponent({
 
   return (
     <>
-      {/* The transmission progress through this page. */}
+      {/* How far through the article the reader is. */}
       <div
         aria-hidden="true"
         className="fixed inset-x-0 top-0 z-[55] h-0.5 bg-transparent"
       >
         <div
-          className="h-full bg-tt-field-yellow transition-[width] duration-150 ease-out"
+          className="h-full bg-sg-signal transition-[width] duration-150 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <article className="mx-auto flex w-full max-w-4xl flex-col gap-4 sm:gap-5">
-        <Link
-          href={withLocale('/blog', locale)}
-          className="inline-flex w-fit items-center gap-2 border border-tt-rule-strong px-2.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-tt-body transition-colors hover:bg-tt-body hover:text-tt-ground"
-        >
-          <span aria-hidden="true">&lt;&lt;</span>
-          {t('blog.back-to-blog')}
-        </Link>
+      <article className="mx-auto flex w-full max-w-3xl flex-col gap-10">
+        <div>
+          <ActionLink href={withLocale('/blog', locale)} variant="ghost">
+            ← {t('blog.back-to-blog')}
+          </ActionLink>
+        </div>
 
-        {/* The status and address ride in the region's own field bar, the way
- a teletext content card carries them — not as a label floating
- above the headline. */}
-        <header className="tt-panel">
-          <div
-            className={cn(
-              'tt-bar',
-              post.featured ? 'tt-bar-magenta' : 'tt-bar-cyan',
-            )}
-          >
-            <span className="min-w-0 truncate">
-              {post.featured ? t('blog.featured') : t('blog.article')}
+        <header className="flex flex-col gap-5">
+          <p className="mono flex flex-wrap items-center gap-x-2 text-xs text-sg-muted">
+            <time dateTime={post.publishedAt}>{published}</time>
+            <span aria-hidden="true">·</span>
+            <span>
+              {post.readTime} {t('blog.min-read')}
             </span>
-            <span className="tt-display tt-display-latin shrink-0 text-base leading-none sm:text-xl">
-              {pageForPost(post)}
+            <span aria-hidden="true">·</span>
+            <span>
+              {t('blog.by')} {post.author}
             </span>
-          </div>
-
-          <div className="p-3 sm:p-4">
-            <h1 className="tt-display tt-display-glow tt-page-title text-[clamp(2rem,6vw,3.25rem)] ">
-              {post.title}
-            </h1>
-
-            <p className="mt-3 max-w-[62ch] text-[0.9375rem] leading-relaxed text-tt-body">
-              {post.excerpt}
-            </p>
-
-            <dl className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-tt-rule pt-3 text-[0.6875rem] uppercase tracking-[0.08em]">
-              <div className="flex gap-2">
-                <dt className="text-tt-dim">{t('blog.published')}</dt>
-                <dd className="font-bold text-tt-data">
-                  <time dateTime={post.publishedAt}>{published}</time>
-                </dd>
-              </div>
-              <div className="flex gap-2">
-                <dt className="text-tt-dim">{t('blog.by')}</dt>
-                <dd className="font-bold text-tt-body">{post.author}</dd>
-              </div>
-              <div className="flex gap-2">
-                <dt className="sr-only">{t('blog.reading-time')}</dt>
-                <dd className="font-bold text-tt-body">
-                  {post.readTime} {t('blog.min-read')}
-                </dd>
-              </div>
-            </dl>
-
-            {post.tags.length > 0 && (
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {post.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="border border-tt-rule px-1.5 py-1 text-[0.625rem] font-bold uppercase leading-none tracking-[0.06em] text-tt-body"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
+            {post.featured && (
+              <span className="text-sg-signal">· {t('blog.featured')}</span>
             )}
-          </div>
+          </p>
+
+          <h1 className="display text-[clamp(2rem,5.5vw,3.5rem)] text-sg-ink">
+            {post.title}
+          </h1>
+
+          <p className="max-w-[62ch] text-lg leading-relaxed text-sg-muted">
+            {post.excerpt}
+          </p>
+
+          {post.tags.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5">
+              {post.tags.map((tag) => (
+                <li key={tag}>
+                  <Chip>{tag}</Chip>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <hr className="border-sg-line" />
         </header>
 
         <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
 
         {relatedPosts.length > 0 && (
-          <section className="mt-6 flex flex-col gap-3 border-t border-tt-rule-strong pt-6">
-            <RuleLabel tone="feature">{t('blog.related-posts')}</RuleLabel>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {relatedPosts.slice(0, 3).map((related) => (
-                <BlogCard key={related.id} post={related} locale={locale} />
+          <section className="mt-8 flex flex-col gap-6 border-t border-sg-line pt-10">
+            <h2 className="eyebrow text-sg-muted">{t('blog.related-posts')}</h2>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {relatedPosts.slice(0, 2).map((related) => (
+                <li key={related.id} className="flex">
+                  <BlogCard post={related} locale={locale} className="flex-1" />
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
       </article>

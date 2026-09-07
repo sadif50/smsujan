@@ -1,17 +1,15 @@
 import { useTranslations } from 'next-intl'
 import { ContactForm } from '@/components/contact/form'
-import { Panel } from '@/components/tt/panel'
-import { Reveal } from '@/components/tt/reveal'
-import { Mosaic, ENVELOPE } from '@/components/tt/mosaic'
-import { data, EMAIL, PAGES } from '@/constants'
+import { SectionHeading } from '@/components/sg/section-heading'
+import { data, EMAIL, CV_URL } from '@/constants'
 
 /**
- * Page 500 — contact.
+ * The contact page.
  *
- * Two routes are offered side by side and neither is buried: the form for
- * anyone who wants to write from here, and the address itself for a recruiter
- * who would rather use their own mail client, concealed behind REVEAL the way
- * teletext concealed an answer it had already transmitted.
+ * Two routes, neither buried: the form for anyone who wants to write from
+ * here, and the address in plain text for a recruiter who would rather use
+ * their own mail client. Concealing the address behind a click only ever
+ * costs a real reader a step; it does not stop a scraper.
  */
 export function Contact() {
   const t = useTranslations()
@@ -19,74 +17,96 @@ export function Contact() {
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-tt-rule-strong pb-4">
-        <div>
-          <h1 className="tt-display tt-display-glow tt-page-title text-[clamp(2.5rem,7.5vw,4.5rem)] ">
-            {t('contact.title')}
-          </h1>
-          <p className="mt-2 max-w-[56ch] text-[0.8125rem] leading-relaxed text-tt-body">
-            {t('contact.description')}
+      <SectionHeading
+        as="h1"
+        index="05"
+        label={t('header.contact.title')}
+        title={t('contact.title')}
+        standfirst={t('contact.description')}
+      />
+
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="panel p-6 sm:p-8 lg:col-span-7">
+          <h2 className="display text-xl text-sg-ink">
+            {t('contact.form.title')}
+          </h2>
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-sg-muted">
+            {t('contact.form.card-description')}
           </p>
+          <div className="mt-7">
+            <ContactForm />
+          </div>
         </div>
-        <Mosaic
-          bitmap={ENVELOPE}
-          className="hidden size-16 shrink-0 text-tt-data sm:block"
-        />
-      </div>
 
-      <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
-        <Panel
-          title={t('contact.form.title')}
-          page={PAGES.contact}
-          field="yellow"
-          className="lg:col-span-7"
-        >
-          <ContactForm />
-        </Panel>
-
-        <div className="flex flex-col gap-4 lg:col-span-5">
-          <Panel title={t('contact.direct')} field="cyan">
-            <p className="mb-3 text-[0.8125rem] leading-relaxed text-tt-body">
+        <div className="flex flex-col gap-5 lg:col-span-5">
+          <div className="panel p-6 sm:p-8">
+            <h2 className="eyebrow text-sg-muted">{t('contact.direct')}</h2>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mono mt-4 block break-all text-base text-sg-signal underline underline-offset-[6px] transition-[text-decoration-thickness] hover:decoration-2"
+            >
+              {EMAIL}
+            </a>
+            <p className="mt-4 text-[0.875rem] leading-relaxed text-sg-muted">
               {t('contact.direct-note')}
             </p>
-            <Reveal label={t('teletext.email-label')}>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="tt-row break-all font-bold text-tt-body underline underline-offset-4"
-              >
-                {EMAIL}
-              </a>
-            </Reveal>
-          </Panel>
 
-          <Panel title={t('hero.reach')} field="magenta">
-            <ul className="flex flex-col gap-1.5">
+            <dl className="mt-6 flex flex-col gap-3 border-t border-sg-line pt-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="mono text-[0.6875rem] uppercase tracking-[0.14em] text-sg-muted">
+                  {t('contact.based')}
+                </dt>
+                <dd className="text-[0.875rem] text-sg-ink">{t('hero.location')}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="mono text-[0.6875rem] uppercase tracking-[0.14em] text-sg-muted">
+                  {t('contact.cv-label')}
+                </dt>
+                <dd className="text-[0.875rem]">
+                  <a
+                    href={CV_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sg-signal underline underline-offset-4"
+                  >
+                    {t('hero.cv.action')}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="panel p-6 sm:p-8">
+            <h2 className="eyebrow text-sg-muted">{t('hero.reach')}</h2>
+            <ul className="mt-4 flex flex-col gap-3">
               {links.map((link) => (
                 <li key={link.title}>
                   <a
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tt-row group flex items-baseline gap-3 py-0.5"
+                    className="group flex items-center justify-between gap-4 text-[0.9375rem] text-sg-muted transition-colors hover:text-sg-ink"
                   >
-                    <span aria-hidden="true" className="text-tt-data">
-                      &gt;
-                    </span>
-                    <span className="text-tt-body group-hover:bg-tt-body group-hover:text-tt-ground">
-                      {link.title}
+                    {link.title}
+                    <span
+                      aria-hidden="true"
+                      className="mono text-sg-signal opacity-0 transition-opacity group-hover:opacity-100"
+                    >
+                      →
                     </span>
                   </a>
                 </li>
               ))}
             </ul>
-          </Panel>
-
-          <div className="flex items-center gap-3 border border-tt-field-green px-3 py-3">
-            <span className="size-2 shrink-0 bg-tt-status" aria-hidden="true" />
-            <p className="text-[0.6875rem] uppercase leading-tight tracking-[0.08em] text-tt-status">
-              {t('contact.availability')}
-            </p>
           </div>
+
+          <p className="chip chip-signal chip-wrap items-start">
+            <span
+              aria-hidden="true"
+              className="pulse-dot mt-[0.45em] size-1.5 shrink-0 rounded-full bg-current"
+            />
+            {t('contact.availability')}
+          </p>
         </div>
       </div>
     </>

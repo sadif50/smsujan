@@ -19,7 +19,7 @@ const personSchema = {
   alternateName: ['SM SUJAN', 'S M Sujan', 'Sujan', 'smsujan', 'sadif50'],
   url: SITE_URL,
   image: `${SITE_URL}/assets/avatar.webp`,
-  jobTitle: 'Shopify App Developer & Full-Stack JavaScript Engineer',
+  jobTitle: 'Software Engineer — Full-Stack JavaScript & SaaS Product Delivery',
   knowsLanguage: ['en', 'bn'],
   worksFor: {
     '@type': 'Organization',
@@ -27,7 +27,7 @@ const personSchema = {
     url: 'https://usenormalize.com'
   },
   description:
-    'Shopify App Developer and Full-Stack JavaScript Engineer with 3+ years of production experience building COD checkout, upsell, and abandoned-cart recovery apps with Remix.js, Next.js, React, Node.js, GraphQL, Prisma, and PostgreSQL. Creator of SpeedCart, live on the Shopify App Store with a 5-star rating. Based in Mymensingh, Bangladesh.',
+    'Software Engineer specialising in full-stack JavaScript and multi-tenant SaaS product delivery. 5+ years in software, including 3+ years building and maintaining commercial SaaS in production: two products live on the Shopify App Store — one with a 5-star merchant rating — covering subscription billing, tenant onboarding, webhook reliability, and customer-facing analytics. Built with React, Next.js, Remix, Node.js, GraphQL, Prisma, and PostgreSQL. Based in Dhaka, Bangladesh.',
   knowsAbout: [
     // Core Languages
     'JavaScript', 'TypeScript', 'ES6+', 'HTML5', 'CSS3',
@@ -43,18 +43,20 @@ const personSchema = {
     'LLM API Integration', 'Text-to-Speech APIs', 'AI-Integrated Products',
     // DevOps & Tools
     'AWS S3', 'AWS Lambda', 'Vercel', 'Netlify', 'Git', 'CI/CD', 'Jest', 'React Testing Library',
-    // Soft Skills
-    'Full-Stack Development', 'Frontend Development', 'Backend Development', 'Code Review', 'Mentoring', 'Technical Interviewing', 'System Architecture', 'Scalable Applications'
+    // SaaS delivery
+    'Multi-Tenant SaaS', 'SaaS Product Delivery', 'Subscription Billing', 'Tenant Onboarding', 'OAuth 2.0', 'JWT Authentication', 'Idempotency', 'Customer-Facing Analytics',
+    // Ways of working
+    'Full-Stack Development', 'Frontend Development', 'Backend Development', 'Code Review', 'Mentoring', 'Technical Interviewing', 'System Architecture', 'Scalable Applications', 'Agile Delivery', 'Requirements Breakdown', 'Async Remote Collaboration'
   ],
   hasOccupation: {
     '@type': 'Occupation',
-    name: 'Shopify App Developer',
+    name: 'Software Engineer',
     occupationLocation: {
       '@type': 'Country',
       name: 'Bangladesh'
     },
     skills:
-      'JavaScript, TypeScript, React, Next.js, Remix.js, Node.js, Express.js, Shopify App Development, Shopify Polaris, Shopify Admin GraphQL API, GraphQL, Prisma, Sequelize, PostgreSQL'
+      'JavaScript, TypeScript, React, Next.js, Remix.js, Node.js, Express.js, GraphQL, REST APIs, Prisma, Sequelize, PostgreSQL, MongoDB, multi-tenant SaaS architecture, OAuth 2.0, JWT, queue-based async processing, Jest, React Testing Library'
   },
   sameAs: [
     'https://github.com/sadif50',
@@ -63,7 +65,7 @@ const personSchema = {
   ],
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Mymensingh',
+    addressLocality: 'Dhaka',
     addressCountry: 'BD'
   }
 }
@@ -73,16 +75,16 @@ const professionalServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   '@id': `${SITE_URL}/#service`,
-  name: 'S M SUJAN - Shopify App & Full-Stack Development Services',
+  name: 'S M SUJAN - Full-Stack JavaScript & SaaS Product Development',
   description:
-    'Shopify app development and full-stack JavaScript services: COD checkout and upsell apps, abandoned-cart recovery, returns management, and scalable backends with Remix.js, Next.js, React, Node.js, GraphQL, and PostgreSQL.',
+    'Full-stack JavaScript and multi-tenant SaaS product delivery: subscription billing, tenant onboarding, webhook reliability, customer-facing analytics, and scalable backends with React, Next.js, Remix, Node.js, GraphQL, Prisma, and PostgreSQL.',
   provider: { '@id': `${SITE_URL}/#person` },
   areaServed: 'Worldwide',
   serviceType: [
-    'Shopify App Development',
-    'Shopify COD Checkout & Upsell Apps',
-    'Abandoned Cart Recovery',
+    'SaaS Product Development',
+    'Multi-Tenant Application Development',
     'Full-Stack Web Development',
+    'Shopify App Development',
     'React Development',
     'Next.js Development',
     'Node.js Backend Development',
@@ -101,7 +103,7 @@ const websiteSchema = {
   url: SITE_URL,
   inLanguage: ['en', 'bn'],
   description:
-    'Official portfolio of S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer',
+    'Official portfolio of S M SUJAN - Software Engineer, full-stack JavaScript and SaaS product delivery',
   author: { '@id': `${SITE_URL}/#person` },
   publisher: { '@id': `${SITE_URL}/#person` }
 }

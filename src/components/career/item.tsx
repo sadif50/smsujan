@@ -1,49 +1,75 @@
 import { useTranslations } from 'next-intl'
+import { Chip } from '../sg/chip'
 import { type CareerProps } from '@/types'
 
 /**
- * One employer's entry.
+ * One employer.
  *
- * Roles are laid out as a table would be — dates pinned to their own column
- * at a fixed position — because the reader is comparing dates across four
- * employers, not reading them as sentences.
+ * The company name leads, the dates sit on the same baseline at the right,
+ * and the responsibilities read as a plain list. Nothing here is a card —
+ * cards would put four borders between the reader and a comparison they are
+ * trying to make down a single column.
  */
-export function CareerItem({ link, jobs, badges }: CareerProps) {
+export function CareerItem({
+  company,
+  link,
+  jobs,
+  badges,
+  current
+}: CareerProps & { current?: boolean }) {
   const t = useTranslations()
 
   return (
     <>
-      {badges.length > 0 && (
-        <ul className="mb-4 flex flex-wrap gap-1.5">
-          {badges.map((badge) => (
-            <li
-              key={badge}
-              className="border border-tt-rule px-1.5 py-1 text-[0.625rem] font-bold uppercase leading-none tracking-[0.08em] text-tt-status"
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h2 className="display text-2xl text-sg-ink sm:text-3xl">
+          {link ? (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-transparent underline-offset-[6px] transition-colors hover:text-sg-signal hover:decoration-current"
             >
-              {badge}
+              {company}
+            </a>
+          ) : (
+            company
+          )}
+        </h2>
+
+        {current && <Chip signal>{t('career.current')}</Chip>}
+
+        <ul className="flex flex-wrap gap-1.5">
+          {badges.map((badge) => (
+            <li key={badge}>
+              <Chip>{badge}</Chip>
             </li>
           ))}
         </ul>
-      )}
+      </div>
 
-      <div className="flex flex-col gap-5">
+      <div className="mt-7 flex flex-col gap-8">
         {jobs.map((job) => (
           <div key={`${job.title}-${job.start}`}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-tt-rule pb-2">
-              <h3 className="text-sm font-bold uppercase tracking-[0.04em] text-tt-headline">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="text-base font-semibold text-sg-ink">
                 {job.title}
               </h3>
-              <time className="tt-row shrink-0 whitespace-nowrap font-bold text-tt-data">
+              <time className="mono shrink-0 whitespace-nowrap text-xs text-sg-muted">
                 {job.start} — {job.end}
               </time>
             </div>
 
-            <ul className="mt-2.5 flex flex-col gap-1.5">
+            <ul className="mt-4 flex flex-col gap-2.5">
               {job.description.map((line, index) => (
-                <li key={index} className="tt-row flex gap-3 text-tt-body">
-                  <span aria-hidden="true" className="shrink-0 text-tt-data">
-                    &#9632;
-                  </span>
+                <li
+                  key={index}
+                  className="flex gap-3 text-[0.9375rem] leading-relaxed text-sg-muted"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-sg-signal"
+                  />
                   <span className="min-w-0">{line}</span>
                 </li>
               ))}
@@ -51,18 +77,6 @@ export function CareerItem({ link, jobs, badges }: CareerProps) {
           </div>
         ))}
       </div>
-
-      {link && (
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 border border-tt-field-cyan px-3 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-tt-data transition-colors hover:bg-tt-field-cyan hover:text-tt-ground"
-        >
-          {t('career.viewMore')}
-          <span aria-hidden="true">&gt;</span>
-        </a>
-      )}
     </>
   )
 }

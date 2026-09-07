@@ -53,37 +53,24 @@ const config = {
           foreground: 'hsl(var(--card-foreground))'
         },
 
-        /* The broadcast eight, by the job each one does. */
-        tt: {
-          ground: 'hsl(var(--tt-ground))',
-          panel: 'hsl(var(--tt-panel))',
-          body: 'hsl(var(--tt-body))',
-          headline: 'hsl(var(--tt-headline))',
-          data: 'hsl(var(--tt-data))',
-          status: 'hsl(var(--tt-status))',
-          feature: 'hsl(var(--tt-feature))',
-          alert: 'hsl(var(--tt-alert))',
-          dim: 'hsl(var(--tt-dim))',
-          rule: 'hsl(var(--tt-rule) / var(--tt-rule-alpha))',
-          'rule-strong': 'hsl(var(--tt-rule) / var(--tt-rule-strong-alpha))',
-          nav: 'hsl(var(--tt-nav-field))',
-          'nav-fg': 'hsl(var(--tt-nav-fg))',
-          'field-yellow': 'hsl(var(--tt-field-yellow))',
-          'field-cyan': 'hsl(var(--tt-field-cyan))',
-          'field-red': 'hsl(var(--tt-field-red))',
-          'field-green': 'hsl(var(--tt-field-green))',
-          'field-magenta': 'hsl(var(--tt-field-magenta))',
-          'on-field': 'hsl(var(--tt-on-field))',
-          'on-field-invert': 'hsl(var(--tt-on-field-invert))'
+        /* The world, by the job each token does. */
+        sg: {
+          canvas: 'hsl(var(--sg-canvas))',
+          surface: 'hsl(var(--sg-surface))',
+          'surface-2': 'hsl(var(--sg-surface-2))',
+          ink: 'hsl(var(--sg-ink))',
+          muted: 'hsl(var(--sg-muted))',
+          signal: 'hsl(var(--sg-signal))',
+          field: 'hsl(var(--sg-signal-field))',
+          'on-signal': 'hsl(var(--sg-on-signal))',
+          line: 'hsl(var(--sg-line) / var(--sg-line-alpha))',
+          'line-strong': 'hsl(var(--sg-line) / var(--sg-line-strong-alpha))'
         }
       },
       borderRadius: {
-        lg: '0px',
-        md: '0px',
-        sm: '0px'
-      },
-      borderWidth: {
-        hair: '1px'
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 4px)',
+        sm: 'calc(var(--radius) - 8px)'
       },
       keyframes: {
         'accordion-down': {
@@ -94,29 +81,27 @@ const config = {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' }
         },
-        /* the receiver acquiring the page */
-        'tt-tune-in': {
-          from: { opacity: '0.55', transform: 'translateY(2px)' },
+        'sg-rise': {
+          from: { opacity: '0', transform: 'translateY(12px)' },
           to: { opacity: '1', transform: 'translateY(0)' }
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'tt-tune-in': 'tt-tune-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both'
+        rise: 'sg-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) both'
       },
       fontFamily: {
-        /* Handjet — glyphs built from cells, the way a teletext row is */
-        display: ['var(--font-display)', 'ui-monospace', 'monospace'],
-        /* Martian Mono — the UI, data and label voice */
-        sans: ['var(--font-mono-ui)', 'ui-monospace', 'monospace'],
-        mono: ['var(--font-mono-ui)', 'ui-monospace', 'monospace'],
-        /* Geist Mono — long-form reading, where the lattice relaxes */
-        prose: ['var(--font-prose)', 'ui-monospace', 'monospace'],
-        bangla: ['var(--font-bangla)', 'var(--font-mono-ui)', 'monospace']
+        /* Space Grotesk — the headline voice */
+        display: ['var(--font-display)', 'ui-sans-serif', 'system-ui'],
+        /* Inter — everything that is read as a sentence */
+        sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui'],
+        /* JetBrains Mono — labels, indices, figures */
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        bangla: ['var(--font-bangla)', 'var(--font-body)', 'sans-serif']
       },
-      fontSize: {
-        cell: ['0.6875rem', { lineHeight: '1.6', letterSpacing: '0.06em' }]
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)'
       }
     }
   },

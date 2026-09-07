@@ -14,9 +14,9 @@ or a search for his name. They skim — often on a phone, often with a dozen oth
 candidates open in adjacent tabs — and they are looking for a fast answer to
 "is this person real, senior enough, and worth a call?"
 
-**Secondary: agency and startup clients** evaluating him for freelance Shopify
-app work. Same skim behavior, but they weigh shipped commercial products and
-business outcomes more heavily than employment history.
+**Secondary: agency and startup clients** evaluating him for contract SaaS or
+Shopify app work. Same skim behavior, but they weigh shipped commercial
+products and business outcomes more heavily than employment history.
 
 **Tertiary: fellow engineers** arriving from GitHub, X, or a blog post link.
 They read rather than skim.
@@ -32,12 +32,17 @@ ships production software.
 ## Positioning
 
 Most developer portfolios list technologies. This one can point at software that
-strangers pay for: **SpeedCart**, an abandoned-cart recovery app live on the
-Shopify App Store with a 5★ merchant rating, plus a COD checkout and upsell
-suite, a returns-management system, and a lead-capture platform. The
-differentiator is *shipped commercial product inside a specific ecosystem*
-(Shopify), not breadth of framework familiarity. A neighboring portfolio cannot
-truthfully copy "my app is on the App Store with 5 stars from real merchants."
+strangers pay for: **Better COD Form & Upsells** and **SpeedCart**, two
+multi-tenant SaaS products live on the Shopify App Store — the second at a 5★
+merchant rating — plus a returns-management system and a lead-capture platform.
+
+The positioning is *software engineer who delivers multi-tenant SaaS end to
+end*, with the Shopify ecosystem as the place that happened rather than as the
+ceiling: subscription billing, tenant onboarding, webhook reliability under
+idempotency guarantees, and customer-facing analytics are the transferable
+claims. Breadth of framework familiarity is not the differentiator. A
+neighboring portfolio cannot truthfully copy "my app is on the App Store with
+5 stars from real merchants."
 
 ## Operating Context
 
@@ -65,28 +70,31 @@ truthfully copy "my app is on the App Store with 5 stars from real merchants."
 primitives, `next-view-transitions`, Vercel Analytics and Speed Insights.
 Deployed to Vercel (a Netlify config is also present).
 
-**Terminology:** "Shopify App Developer", "Full-Stack JavaScript Engineer",
-"COD checkout", "upsell", "abandoned-cart recovery", "merchant".
+**Terminology:** "Software Engineer", "full-stack JavaScript", "multi-tenant
+SaaS", "SaaS product delivery", "tenant onboarding", "subscription billing",
+"webhook reliability", "idempotency", "merchant".
 
 ## Brand Commitments
 
 - Name displayed as **S M SUJAN**; initials **SM**; handle `sadif50` across
   GitHub, LinkedIn, and X.
 - Existing avatar asset at `public/assets/avatar.webp`.
-- Based in Mymensingh, Bangladesh — stated openly, including the flag.
+- Based in Dhaka, Bangladesh — stated openly, and paired with remote
+  availability across time zones.
 - Voice: plain, factual, first-person, no hype. Claims are specific and
   verifiable.
 
 ## Evidence on Hand
 
-- **Real, verifiable:** SpeedCart on the Shopify App Store (5★); **BetterCOD**,
-  the COD checkout and upsell app, public at <https://bettercod.io> (the site
-  brands it "COD Convert" in its own header — the portfolio uses BetterCOD, per
-  the owner); employment
-  history at Normalize, OctiDev, DevSpike, and Freelance IT Lab with dates and
-  responsibilities; 3+ years of production experience; 20+ technical interviews
-  conducted; 4 interns/juniors mentored; 100+ client sites delivered at
-  Freelance IT Lab; 2 full products shipped end to end at Normalize.
+- **Real, verifiable (source: the owner's two current CVs, Sept 2026):**
+  SpeedCart on the Shopify App Store (5★); **Better COD Form & Upsells** on the
+  Shopify App Store at <https://apps.shopify.com/better-cod>, serving merchant
+  storefronts in 9 languages; employment history at Normalize, OctiDev,
+  DevSpike, and Freelance IT Lab with dates and responsibilities; 5+ years of
+  professional software development, of which 3+ are commercial SaaS; 20+
+  technical interviews conducted; 4 interns/juniors mentored; 100+ client sites
+  delivered at Freelance IT Lab; 2 full products shipped end to end at
+  Normalize; HSC (Science), Agricultural University College, Mymensingh.
 - **Assets:** project screenshots in `public/projects/images/`, project demo
   videos in `public/projects/videos/`, avatar, OG image.
 - **Six blog posts** with real bodies in `src/data/index.ts`.
@@ -106,6 +114,9 @@ Deployed to Vercel (a Netlify config is also present).
 4. **Bilingual is structural, not bolted on.** Layouts must survive Bangla's
    longer strings and different typographic color without breaking.
 5. **Both themes are first-class.** Neither light nor dark is a degraded mode.
+6. **The section index is stable.** A section carries the same two-digit number
+   in the nav, in its own heading, and in the footer. That spine is the site's
+   navigational idea; numbering a section differently in two places breaks it.
 
 ## Accessibility & Inclusion
 

@@ -4,16 +4,17 @@ import type React from 'react'
 export type SectionProps = React.HTMLAttributes<HTMLDivElement>
 
 /**
- * A transmitted page.
- *
- * The shell already supplies the outer measure, so this is only the vertical
- * rhythm between a page's regions — one spacing scale for the whole service.
+ * One page's vertical rhythm. The shell supplies the measure; this is only
+ * the spacing between a page's regions, kept to a single scale site-wide.
  */
 export function Section({ className, ...props }: SectionProps) {
   return (
     <section
       id={props.id}
-      className={cn('flex w-full flex-col gap-4 scroll-mt-32 sm:gap-5', className)}
+      className={cn(
+        'flex w-full flex-col gap-16 scroll-mt-28 sm:gap-20',
+        className
+      )}
       {...props}
     />
   )

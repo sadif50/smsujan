@@ -9,6 +9,8 @@ const KEYWORDS = [
     "S M SUJAN career",
     "S M SUJAN experience",
     "S M SUJAN work history",
+    "SaaS Engineer experience",
+    "Multi-tenant SaaS experience",
     "Shopify App Developer experience",
     "Full-Stack Developer resume",
     "Shopify Developer experience",

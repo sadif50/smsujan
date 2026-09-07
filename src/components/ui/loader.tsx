@@ -1,24 +1,20 @@
-/**
- * The acquiring state: a receiver waiting for the page to come round on the
- * transmission. Static bars rather than a spinner — this world has no
- * rounded, rotating anything.
- */
+/** The waiting state: three signal dots, no spinner. */
 export function Loader() {
   return (
     <div
       role="status"
       aria-live="polite"
-      className="flex items-center gap-3 border border-tt-rule px-4 py-6"
+      className="flex items-center justify-center gap-2 py-10"
     >
-      <span className="flex gap-1" aria-hidden="true">
-        <span className="h-4 w-1.5 bg-tt-data opacity-100" />
-        <span className="h-4 w-1.5 bg-tt-data opacity-70" />
-        <span className="h-4 w-1.5 bg-tt-data opacity-40" />
-        <span className="h-4 w-1.5 bg-tt-data opacity-20" />
-      </span>
-      <span className="text-cell font-bold uppercase tracking-[0.14em] text-tt-data">
-        Searching
-      </span>
+      {[0, 1, 2].map((index) => (
+        <span
+          key={index}
+          aria-hidden="true"
+          className="pulse-dot size-2 rounded-full bg-sg-signal"
+          style={{ animationDelay: `${index * 160}ms` }}
+        />
+      ))}
+      <span className="sr-only">Loading</span>
     </div>
   )
 }

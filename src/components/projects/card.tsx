@@ -1,15 +1,16 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { PAGES, subpage } from '@/constants'
+import { Chip } from '../sg/chip'
 import type { ProjectProps } from '@/types'
 
 /**
  * A project entry.
  *
- * The screenshot used to live inside a hover tooltip, which meant a recruiter
- * on a phone never saw any of this work. It is inline now, in a hard-bordered
- * picture frame with its own caption bar, which is how a teletext page would
- * carry a picture region anyway.
+ * Where a screenshot exists it is inline rather than hidden behind a hover
+ * tooltip — a recruiter on a phone has no hover, and work that is invisible
+ * on mobile is not a portfolio. Entries with a screenshot alternate sides so
+ * a long list keeps a rhythm; entries without one split into a reading column
+ * and a meta column instead, rather than leaving half the panel empty.
  */
 export function ProjectCard({
   projects,
@@ -21,121 +22,137 @@ export function ProjectCard({
   const t = useTranslations()
 
   return (
-    <ol className="flex flex-col gap-4 sm:gap-5">
-      {projects.map(({ title, description, tags, image, video, link }, index) => {
-        const page = subpage(PAGES.projects, offset + index + 1)
-        const href = link.preview ?? link.github
+    <ol className="flex flex-col gap-5">
+      {projects.map(
+        ({ title, description, tags, image, video, link }, index) => {
+          const number = String(offset + index + 1).padStart(2, '0')
+          const hasMedia = Boolean(image ?? video)
+          const flipped = (offset + index) % 2 === 1
 
-        return (
-          <li key={title} className="tt-panel">
-            {/* The first entry is the flagship — it gets the headline field. */}
-            <h3
-              className={
-                page === subpage(PAGES.projects, 1)
-                  ? 'tt-bar tt-bar-yellow'
-                  : 'tt-bar tt-bar-cyan'
-              }
-            >
-              <span className="min-w-0">{title}</span>
-              <span className="tt-display tt-display-latin shrink-0 text-base leading-none sm:text-lg">
-                {page}
-              </span>
-            </h3>
-
-            <div className="grid gap-4 p-3 sm:p-4 md:grid-cols-12">
-              {(image ?? video) && (
-                <figure className="md:col-span-5">
-                  <div className="border border-tt-rule bg-tt-ground">
-                    {video ? (
-                      <video
-                        className="aspect-[16/10] w-full object-cover"
-                        width={1920}
-                        height={1200}
-                        muted
-                        autoPlay
-                        loop
-                        playsInline
-                        aria-label={title}
-                      >
-                        <source src={video} type="video/webm" />
-                      </video>
-                    ) : (
-                      <Image
-                        className="aspect-[16/10] w-full object-cover"
-                        width={1920}
-                        height={1200}
-                        src={image!}
-                        alt={t('projects.preview-alt', { title })}
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-                  <figcaption className="mt-1 text-[0.625rem] uppercase tracking-[0.1em] text-tt-dim">
-                    {video ? t('projects.capture-video') : t('projects.capture')}
-                  </figcaption>
-                </figure>
+          const meta = (
+            <>
+              {tags.length > 0 && (
+                <ul className="flex flex-wrap gap-1.5">
+                  {tags.map((tag) => (
+                    <li key={tag.name}>
+                      <Chip>{tag.name}</Chip>
+                    </li>
+                  ))}
+                </ul>
               )}
 
-              <div
-                className={
-                  image ?? video
-                    ? 'flex flex-col gap-3 md:col-span-7'
-                    : 'flex flex-col gap-3 md:col-span-12'
-                }
-              >
-                <p className="max-w-[74ch] text-[0.8125rem] leading-relaxed text-tt-body">
-                  {description}
-                </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {link.preview && (
+                  <a
+                    href={link.preview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono group inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-sg-signal underline decoration-transparent underline-offset-[6px] transition-colors hover:decoration-current"
+                  >
+                    {t('projects.preview')}
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </a>
+                )}
+                {link.github && (
+                  <a
+                    href={link.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-sg-muted underline decoration-transparent underline-offset-[6px] transition-colors hover:text-sg-ink hover:decoration-current"
+                  >
+                    {t('projects.github')}
+                  </a>
+                )}
+                {!link.preview && !link.github && (
+                  <span className="mono text-xs uppercase tracking-[0.12em] text-sg-muted">
+                    {t('projects.no-link')}
+                  </span>
+                )}
+              </div>
+            </>
+          )
 
-                {/* Labels only. The brand SVGs that used to sit in these
-                    chips carried hardcoded vendor hex, which put a second
-                    palette on a page whose colours each mean one thing. */}
-                {tags.length > 0 && (
-                  <ul className="flex flex-wrap gap-1.5">
-                    {tags.map((tag) => (
-                      <li
-                        key={tag.name}
-                        className="border border-tt-rule px-1.5 py-1 text-[0.625rem] font-bold uppercase leading-none tracking-[0.06em] text-tt-body"
-                      >
-                        {tag.name}
-                      </li>
-                    ))}
-                  </ul>
+          return (
+            <li key={title} className="panel overflow-hidden">
+              <div className="grid md:grid-cols-12">
+                {hasMedia && (
+                  <figure
+                    className={
+                      flipped ? 'md:order-last md:col-span-5' : 'md:col-span-5'
+                    }
+                  >
+                    <div className="relative aspect-[16/10] w-full bg-sg-surface-2">
+                      {video ? (
+                        <video
+                          className="size-full object-cover"
+                          width={1920}
+                          height={1200}
+                          muted
+                          autoPlay
+                          loop
+                          playsInline
+                          aria-label={title}
+                        >
+                          <source src={video} type="video/webm" />
+                        </video>
+                      ) : (
+                        <Image
+                          className="object-cover"
+                          fill
+                          sizes="(min-width: 768px) 26rem, 100vw"
+                          src={image!}
+                          alt={t('projects.preview-alt', { title })}
+                          loading="lazy"
+                        />
+                      )}
+                    </div>
+                  </figure>
                 )}
 
-                <div className="mt-auto flex flex-wrap gap-2 pt-1">
-                  {link.preview && (
-                    <a
-                      href={link.preview}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-tt-field-yellow px-3 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-tt-headline transition-colors hover:bg-tt-field-yellow hover:text-tt-ground"
-                    >
-                      {t('projects.preview')}
-                      <span aria-hidden="true">&gt;</span>
-                    </a>
-                  )}
-                  {link.github && (
-                    <a
-                      href={link.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-tt-rule-strong px-3 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-tt-body transition-colors hover:bg-tt-body hover:text-tt-ground"
-                    >
-                      {t('projects.github')}
-                    </a>
-                  )}
-                  {!link.preview && !link.github && href === undefined && (
-                    <span className="text-[0.625rem] uppercase tracking-[0.1em] text-tt-dim">
-                      {t('projects.no-link')}
+                <div
+                  className={
+                    hasMedia
+                      ? 'flex flex-col gap-5 p-6 sm:p-8 md:col-span-7'
+                      : 'flex flex-col gap-6 p-6 sm:p-8 md:col-span-12'
+                  }
+                >
+                  <div className="flex items-baseline gap-3">
+                    <span className="mono text-[0.6875rem] text-sg-signal">
+                      {number}
                     </span>
+                    <h2 className="display text-xl leading-snug text-sg-ink sm:text-2xl">
+                      {title}
+                    </h2>
+                  </div>
+
+                  {hasMedia ? (
+                    <>
+                      <p className="text-[0.9375rem] leading-relaxed text-sg-muted">
+                        {description}
+                      </p>
+                      <div className="mt-auto flex flex-col gap-4">{meta}</div>
+                    </>
+                  ) : (
+                    <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+                      <p className="text-[0.9375rem] leading-relaxed text-sg-muted md:col-span-7">
+                        {description}
+                      </p>
+                      <div className="flex flex-col gap-4 md:col-span-5">
+                        {meta}
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
-            </div>
-          </li>
-        )
-      })}
+            </li>
+          )
+        }
+      )}
     </ol>
   )
 }

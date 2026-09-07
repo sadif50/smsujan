@@ -6,9 +6,8 @@ import { type Locale } from '@/i18n'
 import { cn } from '@/lib/utils'
 
 /**
- * Two keys. Broadcast teletext carried a service in more than one language by
- * switching character set, not by opening a menu — so both languages are
- * visible at once and the live one is the pressed key.
+ * Both languages stay visible as a segmented pill, with the live one filled.
+ * With exactly two options a menu costs a tap and buys nothing.
  */
 export function LangSwitcher({ className }: { className?: string }) {
   const locale = useLocale()
@@ -30,7 +29,10 @@ export function LangSwitcher({ className }: { className?: string }) {
 
   return (
     <div
-      className={cn('flex items-center', className)}
+      className={cn(
+        'flex items-center rounded-full border border-sg-line-strong p-0.5',
+        className
+      )}
       role="group"
       aria-label={t('lang-switcher.label')}
     >
@@ -46,11 +48,10 @@ export function LangSwitcher({ className }: { className?: string }) {
             }}
             aria-pressed={active}
             className={cn(
-              'flex h-7 min-w-[2.75rem] items-center justify-center border border-tt-rule-strong px-1.5',
-              'text-[0.6875rem] font-bold uppercase leading-none tracking-[0.1em] text-tt-data transition-colors',
-              '-ms-px first:ms-0',
-              'hover:bg-tt-data hover:text-tt-ground',
-              active && 'bg-tt-data text-tt-ground'
+              'mono rounded-full px-2.5 py-1 text-[0.6875rem] leading-none transition-colors',
+              active
+                ? 'bg-sg-field text-sg-on-signal'
+                : 'text-sg-muted hover:text-sg-ink'
             )}
           >
             <span aria-hidden="true">{option.short}</span>

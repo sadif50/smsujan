@@ -2,10 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Link } from 'next-view-transitions'
-import { BlogCard, pageForPost } from './card'
-import { RuleLabel } from '../tt/panel'
-import { withLocale } from '@/lib/seo'
+import { BlogCard } from './card'
+import { ActionButton } from '../sg/action'
 import { cn } from '@/lib/utils'
 import type { BlogPost } from '@/types'
 
@@ -15,12 +13,12 @@ interface BlogListProps {
 }
 
 /**
- * Page 400 — the articles magazine.
+ * The articles index.
  *
- * The full contents list comes first, as a magazine index of numbered pages,
- * because that is what a reader scans. The featured pieces get content cards
- * beneath it. Filtering is a row of keys, and the count is announced politely
- * so a screen-reader user knows the list changed under them.
+ * Search and a tag row filter one grid; the result count is announced
+ * politely so a screen-reader user knows the list changed under them. There
+ * is no separate "featured" shelf duplicating posts that are already in the
+ * grid — a reader should never meet the same article twice on one screen.
  */
 export function BlogList({ posts, locale }: BlogListProps) {
   const t = useTranslations()
@@ -43,7 +41,8 @@ export function BlogList({ posts, locale }: BlogListProps) {
           post.excerpt.toLowerCase().includes(query) ||
           post.tags.some((tag) => tag.toLowerCase().includes(query))
 
-        const matchesTag = selectedTag === null || post.tags.includes(selectedTag)
+        const matchesTag =
+          selectedTag === null || post.tags.includes(selectedTag)
 
         return matchesSearch && matchesTag
       })
@@ -54,22 +53,25 @@ export function BlogList({ posts, locale }: BlogListProps) {
   }, [posts, searchQuery, selectedTag])
 
   const filtering = searchQuery.trim() !== '' || selectedTag !== null
-  const featured = filteredPosts.filter((post) => post.featured)
 
   const clearFilters = () => {
     setSearchQuery('')
     setSelectedTag(null)
   }
 
+  const tagClasses = (active: boolean) =>
+    cn(
+      'chip transition-colors',
+      active
+        ? 'border-sg-signal/40 bg-sg-signal/10 text-sg-signal'
+        : 'hover:text-sg-ink'
+    )
+
   return (
     <>
-      {/* ---- filter keys --------------------------------------------- */}
-      <div className="flex flex-col gap-3 border border-tt-rule p-3 sm:p-4">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <label
-            htmlFor="blog-search"
-            className="text-cell font-bold uppercase tracking-[0.12em] text-tt-data"
-          >
+          <label htmlFor="blog-search" className="sr-only">
             {t('blog.search-label')}
           </label>
           <input
@@ -80,16 +82,12 @@ export function BlogList({ posts, locale }: BlogListProps) {
               setSearchQuery(event.target.value)
             }}
             placeholder={t('blog.search-placeholder')}
-            className="min-w-0 flex-1 border border-tt-rule-strong bg-transparent px-2 py-1.5 text-xs tracking-[0.04em] text-tt-body placeholder:text-tt-dim focus:border-tt-field-yellow focus:outline-none"
+            className="min-w-0 flex-1 rounded-full border border-sg-line-strong bg-sg-surface-2 px-4 py-2.5 text-[0.9375rem] text-sg-ink transition-colors placeholder:text-sg-muted focus:border-sg-signal focus:outline-none"
           />
           {filtering && (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="border border-tt-field-red px-2 py-1.5 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-tt-alert transition-colors hover:bg-tt-field-red hover:text-tt-ground"
-            >
+            <ActionButton onClick={clearFilters}>
               {t('blog.clear-filters')}
-            </button>
+            </ActionButton>
           )}
         </div>
 
@@ -101,12 +99,7 @@ export function BlogList({ posts, locale }: BlogListProps) {
                 setSelectedTag(null)
               }}
               aria-pressed={selectedTag === null}
-              className={cn(
-                'border border-tt-rule-strong px-1.5 py-1 text-[0.625rem] font-bold uppercase leading-none tracking-[0.06em] transition-colors',
-                selectedTag === null
-                  ? 'bg-tt-field-cyan text-tt-on-field'
-                  : 'text-tt-body hover:bg-tt-body hover:text-tt-ground'
-              )}
+              className={tagClasses(selectedTag === null)}
             >
               {t('blog.all')} ({posts.length})
             </button>
@@ -122,12 +115,7 @@ export function BlogList({ posts, locale }: BlogListProps) {
                     setSelectedTag(active ? null : tag)
                   }}
                   aria-pressed={active}
-                  className={cn(
-                    'border border-tt-rule-strong px-1.5 py-1 text-[0.625rem] font-bold uppercase leading-none tracking-[0.06em] transition-colors',
-                    active
-                      ? 'bg-tt-field-cyan text-tt-on-field'
-                      : 'text-tt-body hover:bg-tt-body hover:text-tt-ground'
-                  )}
+                  className={tagClasses(active)}
                 >
                   {tag} ({count})
                 </button>
@@ -144,69 +132,24 @@ export function BlogList({ posts, locale }: BlogListProps) {
       </div>
 
       {filteredPosts.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 border border-tt-rule p-6">
-          <p className="text-sm font-bold uppercase tracking-[0.08em] text-tt-alert">
+        <div className="panel flex flex-col items-start gap-5 p-8">
+          <p className="display text-xl text-sg-ink">
             {filtering ? t('blog.no-results') : t('blog.not-found')}
           </p>
           {filtering && (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="border border-tt-field-cyan px-3 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-tt-data transition-colors hover:bg-tt-field-cyan hover:text-tt-ground"
-            >
+            <ActionButton onClick={clearFilters} variant="signal">
               {t('blog.clear-filters')}
-            </button>
+            </ActionButton>
           )}
         </div>
       ) : (
-        <>
-          {/* ---- the contents list ---------------------------------- */}
-          <section>
-            <RuleLabel className="mb-2">
-              {filtering
-                ? t('blog.multiple-results', { count: filteredPosts.length })
-                : t('blog.contents')}
-            </RuleLabel>
-
-            <ul className="divide-y divide-tt-rule border-y border-tt-rule">
-              {filteredPosts.map((post) => (
-                <li key={post.id}>
-                  <Link
-                    href={withLocale(`/blog/${post.slug}`, locale)}
-                    className="tt-row group flex items-baseline gap-3 py-2"
-                  >
-                    <span
-                      className={cn(
-                        'tt-tabular shrink-0 font-bold',
-                        post.featured ? 'text-tt-feature' : 'text-tt-data'
-                      )}
-                    >
-                      {pageForPost(post)}
-                    </span>
-                    <span className="min-w-0 flex-1 text-tt-body group-hover:bg-tt-body group-hover:text-tt-ground">
-                      {post.title}
-                    </span>
-                    <span className="shrink-0 text-[0.625rem] uppercase tracking-[0.08em] text-tt-dim group-hover:text-tt-body">
-                      {post.readTime} {t('blog.min-read')}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* ---- the featured pieces --------------------------------- */}
-          {featured.length > 0 && !filtering && (
-            <section className="flex flex-col gap-3">
-              <RuleLabel tone="feature">{t('blog.featured')}</RuleLabel>
-              <div className="grid gap-4 md:grid-cols-2">
-                {featured.map((post) => (
-                  <BlogCard key={post.id} post={post} locale={locale} />
-                ))}
-              </div>
-            </section>
-          )}
-        </>
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {filteredPosts.map((post) => (
+            <li key={post.id} className="flex">
+              <BlogCard post={post} locale={locale} className="flex-1" />
+            </li>
+          ))}
+        </ul>
       )}
     </>
   )

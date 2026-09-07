@@ -9,12 +9,11 @@ import { getFormSchema, type FormValues } from '@/lib/validation'
 import { cn } from '@/lib/utils'
 
 /**
- * The contact form, set as teletext input rows.
+ * The contact form.
  *
- * Fields are bounded cells that take a yellow border on focus, the way the
- * board's ACTIVE text input does. Errors are red and they name the problem —
- * red is this palette's alert colour and it is not spent on anything else.
- * The submit path, the Resend endpoint and the honeypot are unchanged.
+ * Fields sit on the raised surface and take the signal colour on focus.
+ * Errors name the problem in the destructive hue, which is spent on nothing
+ * else. The submit path, the Resend endpoint and the honeypot are unchanged.
  */
 export function ContactForm() {
   const { toast } = useToast()
@@ -101,22 +100,20 @@ export function ContactForm() {
 
   const fieldClasses = (invalid: boolean) =>
     cn(
-      'w-full border bg-transparent px-2.5 py-2 text-[0.8125rem] tracking-[0.02em] text-tt-body',
-      'placeholder:text-tt-dim focus:outline-none',
+      'w-full rounded-md border bg-sg-surface-2 px-3.5 py-2.5 text-[0.9375rem] text-sg-ink',
+      'transition-colors placeholder:text-sg-muted focus:outline-none',
       invalid
-        ? 'border-tt-field-red focus:border-tt-field-red'
-        : 'border-tt-rule-strong focus:border-tt-field-yellow'
+        ? 'border-destructive focus:border-destructive'
+        : 'border-sg-line-strong focus:border-sg-signal'
     )
 
   const labelClasses =
-    'mb-1.5 block text-cell font-bold uppercase tracking-[0.12em] text-tt-data'
+    'mb-2 block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-sg-muted font-mono'
+
+  const errorClasses = 'mt-1.5 text-xs text-destructive'
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-      <p className="text-[0.8125rem] leading-relaxed text-tt-body">
-        {t('contact.form.card-description')}
-      </p>
-
+    <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="first-name" className={labelClasses}>
@@ -132,7 +129,7 @@ export function ContactForm() {
             {...register('firstName')}
           />
           {errors.firstName && (
-            <p id="first-name-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+            <p id="first-name-error" className={errorClasses}>
               {errors.firstName.message}
             </p>
           )}
@@ -152,7 +149,7 @@ export function ContactForm() {
             {...register('lastName')}
           />
           {errors.lastName && (
-            <p id="last-name-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+            <p id="last-name-error" className={errorClasses}>
               {errors.lastName.message}
             </p>
           )}
@@ -175,7 +172,7 @@ export function ContactForm() {
           {...register('email')}
         />
         {errors.email && (
-          <p id="email-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+          <p id="email-error" className={errorClasses}>
             {errors.email.message}
           </p>
         )}
@@ -195,7 +192,7 @@ export function ContactForm() {
           {...register('message')}
         />
         {errors.message && (
-          <p id="message-error" className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-tt-alert">
+          <p id="message-error" className={errorClasses}>
             {errors.message.message}
           </p>
         )}
@@ -214,22 +211,9 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className={cn(
-          'flex items-center justify-center gap-2 border border-tt-field-yellow px-4 py-2.5',
-          'text-xs font-bold uppercase tracking-[0.14em] transition-colors',
-          isSubmitting
-            ? 'cursor-wait bg-tt-field-yellow/40 text-tt-body'
-            : 'bg-tt-field-yellow text-tt-on-field hover:bg-transparent hover:text-tt-headline'
-        )}
+        className={cn('btn btn-signal w-full sm:w-fit', isSubmitting && 'cursor-wait')}
       >
-        {isSubmitting ? (
-          <span className="tt-cursor">{t('contact.form.sending')}</span>
-        ) : (
-          <>
-            {t('contact.form.submit')}
-            <span aria-hidden="true">&gt;</span>
-          </>
-        )}
+        {isSubmitting ? t('contact.form.sending') : t('contact.form.submit')}
       </button>
     </form>
   )
