@@ -123,8 +123,8 @@ export async function generateMetadata({
     manifest: '/site.webmanifest',
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: 'any' },
-        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+        { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
         { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' }
       ],
       apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }]
@@ -168,7 +168,7 @@ export async function generateMetadata({
       google: '6iL90yGWvfHlczFhkrW8H7rKSvuWsGDasWB_zY1WJr0'
     },
     other: {
-      'msapplication-TileColor': '#0a0b09'
+      'msapplication-TileColor': '#ccf34f'
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "S M SUJAN | Portfolio",
   "short_name": "S M SUJAN",
-  "description": "Portfolio of S M SUJAN - Shopify App Developer & Full-Stack JavaScript Engineer based in Mymensingh, Bangladesh",
+  "description": "Portfolio of S M SUJAN — Software Engineer, full-stack JavaScript and multi-tenant SaaS product delivery. Based in Dhaka, Bangladesh.",
   "start_url": "/",
   "scope": "/",
   "lang": "en",
@@ -19,13 +19,19 @@
       "purpose": "any"
     },
     {
-      "src": "/android-chrome-512x512.png",
+      "src": "/android-chrome-maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#ffffff",
+  "theme_color": "#0a0b09",
+  "background_color": "#0a0b09",
   "display": "standalone"
 }
