@@ -73,7 +73,7 @@ export function Hero() {
     <>
       {/* ---- 01 · the thesis -------------------------------------------- */}
       <section className="flex flex-col gap-12">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="flex animate-rise flex-col items-start gap-7 lg:col-span-7">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="chip chip-signal">
@@ -88,7 +88,7 @@ export function Hero() {
 
             <p className="eyebrow -mb-2 text-sg-muted">{t('hero.role')}</p>
 
-            <h1 className="display text-[clamp(2.75rem,8vw,5.25rem)] text-sg-ink">
+            <h1 className="display text-[clamp(2.5rem,6vw,4rem)] text-sg-ink">
               {t('hero.headline.before')}{' '}
               <span className="marked text-sg-signal">
                 {t('hero.headline.marked')}
@@ -96,7 +96,7 @@ export function Hero() {
               {t('hero.headline.after')}
             </h1>
 
-            <p className="max-w-[56ch] text-base leading-relaxed text-sg-muted sm:text-lg">
+            <p className="max-w-[52ch] text-base leading-relaxed text-sg-muted sm:text-lg">
               {t('hero.standfirst')}
             </p>
 
@@ -132,8 +132,8 @@ export function Hero() {
           {/* The portrait carries the one credential a stranger can verify
               without leaving the page: a public App Store rating. */}
           <div className="lg:col-span-5">
-            <figure className="panel overflow-hidden">
-              <div className="relative aspect-[4/5] w-full bg-sg-surface-2 sm:aspect-[5/4] lg:aspect-[4/5]">
+            <figure className="panel flex h-full flex-col overflow-hidden">
+              <div className="relative aspect-[4/5] w-full flex-1 bg-sg-surface-2 sm:aspect-[5/4] lg:aspect-auto lg:min-h-[26rem]">
                 <Image
                   src="/assets/avatar.webp"
                   alt={t('hero.portrait-alt', { name: avatar.name })}
@@ -143,7 +143,7 @@ export function Hero() {
                   className="object-cover object-top"
                 />
               </div>
-              <figcaption className="flex items-center gap-3 border-t border-sg-line p-4">
+              <figcaption className="flex shrink-0 items-center gap-3 border-t border-sg-line p-4">
                 <span
                   aria-hidden="true"
                   className="mono flex size-9 shrink-0 items-center justify-center rounded-full bg-sg-field text-sm font-medium text-sg-on-signal"

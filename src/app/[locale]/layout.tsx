@@ -233,7 +233,7 @@ export default async function RootLayout({
 
                 <div className="relative flex min-h-screen flex-col">
                   <Header />
-                  <main id="main" className="shell w-full flex-1 py-14 sm:py-20">
+                  <main id="main" className="shell w-full flex-1 pb-14 pt-8 sm:pb-20 sm:pt-12">
                     {children}
                   </main>
                   <Footer />

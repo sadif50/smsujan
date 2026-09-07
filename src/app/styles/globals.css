@@ -41,10 +41,8 @@
 
     --sg-glow-alpha: 0.1;
     --sg-dot-alpha: 0.05;
-    /* The headline mark is always the pure lime field — as *type* the signal
-       has to darken on paper, but as a band behind near-black type it does
-       not, and darkening it there turns the loudest word on the page olive. */
-    --sg-mark-alpha: 0.6;
+    /* Opacity of the headline's underline rule against its own type. */
+    --sg-mark-alpha: 0.9;
 
     /* --- shadcn primitives, mapped onto the world ---------------------- */
     --background: var(--sg-canvas);
@@ -87,7 +85,7 @@
 
     --sg-glow-alpha: 0.16;
     --sg-dot-alpha: 0.07;
-    --sg-mark-alpha: 0.3;
+    --sg-mark-alpha: 0.7;
 
     --background: var(--sg-canvas);
     --foreground: var(--sg-ink);
@@ -495,14 +493,17 @@
 
   /* The signal underline that marks the one word the headline turns on. */
   .marked {
-    background-image: linear-gradient(
-      to top,
-      hsl(var(--sg-signal-field) / var(--sg-mark-alpha)) 0 0.28em,
-      transparent 0.28em
-    );
-    padding-inline: 0.06em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    text-decoration-line: underline;
+    text-decoration-color: hsl(var(--sg-signal) / var(--sg-mark-alpha));
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.16em;
+    text-decoration-skip-ink: none;
+  }
+
+  /* Bengali hangs more below the baseline than Latin does, so the rule drops
+     a little further to clear the descending conjuncts. */
+  :lang(bn) .marked {
+    text-underline-offset: 0.22em;
   }
 
   /* A chip that carries a sentence rather than a label has to be allowed to
@@ -532,15 +533,15 @@
     -webkit-mask-image: linear-gradient(
       to right,
       transparent,
-      black 8%,
-      black 92%,
+      black 14%,
+      black 86%,
       transparent
     );
     mask-image: linear-gradient(
       to right,
       transparent,
-      black 8%,
-      black 92%,
+      black 14%,
+      black 86%,
       transparent
     );
   }
