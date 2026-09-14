@@ -44,7 +44,7 @@ export function Hero() {
 
   const stats = [
     {
-      value: '5+',
+      value: '3+',
       label: t('figures.years.label'),
       note: t('figures.years.note')
     },

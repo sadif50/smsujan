@@ -27,7 +27,7 @@ const personSchema = {
     url: 'https://usenormalize.com'
   },
   description:
-    'Software Engineer specialising in full-stack JavaScript and multi-tenant SaaS product delivery. 5+ years in software, including 3+ years building and maintaining commercial SaaS in production: two products live on the Shopify App Store — one with a 5-star merchant rating — covering subscription billing, tenant onboarding, webhook reliability, and customer-facing analytics. Built with React, Next.js, Remix, Node.js, GraphQL, Prisma, and PostgreSQL. Based in Dhaka, Bangladesh.',
+    'Software Engineer specialising in full-stack JavaScript and multi-tenant SaaS product delivery. 3+ years of professional experience building commercial SaaS in production: two products live on the Shopify App Store — one with a 5-star merchant rating — covering subscription billing, tenant onboarding, webhook reliability, and customer-facing analytics. Built with React, Next.js, Remix, Node.js, GraphQL, Prisma, and PostgreSQL. Based in Dhaka, Bangladesh.',
   knowsAbout: [
     // Core Languages
     'JavaScript', 'TypeScript', 'ES6+', 'HTML5', 'CSS3',

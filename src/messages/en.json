@@ -29,11 +29,11 @@
   "seo": {
     "home": {
       "title": "S M SUJAN | Software Engineer — Full-Stack JavaScript & SaaS Product Delivery",
-      "description": "S M SUJAN (SM SUJAN) — Software Engineer specialising in full-stack JavaScript and multi-tenant SaaS delivery. 5+ years in software, 3+ years building commercial SaaS: two products live on the Shopify App Store, built with React, Next.js, Remix, Node.js, GraphQL, Prisma and PostgreSQL. Open to remote roles. Based in Dhaka, Bangladesh."
+      "description": "S M SUJAN (SM SUJAN) — Software Engineer specialising in full-stack JavaScript and multi-tenant SaaS delivery. 3+ years of professional experience building commercial SaaS: two products live on the Shopify App Store, built with React, Next.js, Remix, Node.js, GraphQL, Prisma and PostgreSQL. Open to remote roles. Based in Dhaka, Bangladesh."
     },
     "career": {
       "title": "Career & Experience",
-      "description": "Professional experience of S M SUJAN — Software Engineer with 5+ years in software and 3+ years delivering multi-tenant SaaS end to end. Roles at Normalize, OctiDev, DevSpike and Freelance IT Lab."
+      "description": "Professional experience of S M SUJAN — Software Engineer with 3+ years building commercial SaaS end to end. Roles at Normalize, OctiDev, DevSpike and Freelance IT Lab."
     },
     "projects": {
       "title": "Projects & Work",
@@ -57,7 +57,7 @@
       "marked": "multi‑tenant SaaS",
       "after": "end to end."
     },
-    "standfirst": "Five years in software, three of them building commercial SaaS in production. Two of the products I have owned are live on the Shopify App Store — one at five stars — covering subscription billing, tenant onboarding, webhook reliability and customer-facing analytics.",
+    "standfirst": "Three-plus years of professional experience building commercial SaaS in production. Two products I have owned are live on the Shopify App Store — one at five stars — covering subscription billing, tenant onboarding, webhook reliability and customer-facing analytics.",
     "portrait-alt": "{name} — portrait",
     "rating-note": "SpeedCart is live on the Shopify App Store with a 5★ rating from merchant reviews.",
     "stack-title": "Stack",
@@ -121,9 +121,9 @@
           "note": "Higher Secondary Certificate, Science group."
         },
         {
-          "qualification": "Equivalent work experience",
-          "institution": "Professional practice, 2018 — present",
-          "note": "5+ years of professional software development, including 3+ years building and maintaining commercial SaaS products in production."
+          "qualification": "B.S.S. Economics coursework",
+          "institution": "National University, Bangladesh · 2015 — 2019",
+          "note": "Coursework completed; degree not completed."
         }
       ]
     },
@@ -139,7 +139,7 @@
         "jobs": [
           {
             "title": "Software Developer",
-            "start": "September, 2025",
+            "start": "August, 2025",
             "end": "Present",
             "description": [
               "Independently owned Better COD Form & Upsells from design through production release — a multi-tenant SaaS application now live on the Shopify App Store, serving merchant storefronts in 9 languages.",
@@ -186,24 +186,13 @@
         "jobs": [
           {
             "title": "Software Engineer",
-            "start": "July, 2023",
+            "start": "January, 2023",
             "end": "December, 2024",
             "description": [
               "Delivered features on Paperturn, a commercial SaaS flipbook platform with a global user base, working within an established codebase and release process.",
               "Built the frontend of a ticketing system with React, Ant Design and GraphQL, focused on reusable components and predictable state management.",
               "Maintained Jest and React Testing Library coverage on critical user flows, catching regressions before release.",
-              "Investigated and fixed defects with no obvious root cause across unfamiliar parts of the codebase; clarified ambiguous tickets with stakeholders before starting work.",
-              "Added features and enhancements to BDShows using Vue.js, Nuxt.js and Sequelize."
-            ]
-          },
-          {
-            "title": "Frontend Developer",
-            "start": "January, 2023",
-            "end": "June, 2023",
-            "description": [
-              "Built responsive frontend applications with modern JavaScript frameworks.",
-              "Worked closely with backend developers to keep integration predictable.",
-              "Took part in agile ceremonies and team planning to deliver on schedule."
+              "Investigated and fixed defects with no obvious root cause across unfamiliar parts of the codebase."
             ]
           }
         ]
